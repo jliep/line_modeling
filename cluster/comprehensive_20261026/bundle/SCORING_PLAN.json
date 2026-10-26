@@ -1,0 +1,23 @@
+{
+  "declared_before_campaign_fits": true,
+  "reference_condition": "H1_b7",
+  "target": "Describe prediction-budget curves and extra nesting/rollout against a common reference; do not select conventions to disadvantage L0.",
+  "simulation_horizon": 1000,
+  "primary": {
+    "completion": "Report fractions of unfinished agents and runs by condition and map; validated horizon exhaustion is a model outcome.",
+    "welfare": "Existing line-normalised welfare using each agent's deposit time capped at 1000; retain observed partial successes."
+  },
+  "sensitivities": [
+    "Scoring horizon 500, censoring every agent time consistently, including later observed finishes.",
+    "Map-scaled scoring horizon min(1000, 4 times maximum prescribed-line deposit time); apply to all agent times.",
+    "Median across intact run welfare scores, with failure rates shown alongside.",
+    "Complete-case run scoring, explicitly conditional on all agents finishing and never used alone to rank models.",
+    "Leave each map out with all its stimulus variants removed together."
+  ],
+  "uncertainty": "Resample people and intact eight-agent simulation runs within model/map for joint uncertainty; preserve the map-to-stimulus mapping and the same human resample across model contrasts. Report participant-only and run-only checks separately.",
+  "failure_predictor": "Exploratory second predictor: fraction of agents unfinished alongside normalised observed time among finishers. Coefficients do not establish that humans explicitly reason about permanent failures.",
+  "missing_and_infrastructure": "Missing outputs, invalid metadata, process errors and scheduler timeouts are unknown outcomes, not model noncompletion; never impute them as horizon failures.",
+  "historical_results": "Old L0/L1/L2, full-information Joe, ghost models and previous parking panels remain separate references with their original provenance.",
+  "scope": "Full 28 maps and the existing D-optimal and complementary subsets; repeated stimulus variants do not create additional simulated maps.",
+  "ordinal_fits": "Use the existing ordinal model specification. Freeze cross-validation folds and comparison protocol before fitting the campaign; unreliable PSIS rankings are not a decisive statistic."
+}

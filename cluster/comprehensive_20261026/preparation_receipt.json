@@ -1,0 +1,32 @@
+{
+  "bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+  "simulation_count": 66640,
+  "conditions": 119,
+  "runs_per_map": 20,
+  "julia_checks": {
+    "native_sampler_and_rng": 1440,
+    "unchanged_native_execution": 592,
+    "rollout_zero_budget_equivalence": 56
+  },
+  "launcher_tests": 11,
+  "native_smoke": {
+    "map": "no_line_2",
+    "run": 1,
+    "seed": 21235,
+    "condition": "H1_b7",
+    "deposit_rounds": [
+      11,
+      15,
+      22,
+      18,
+      18,
+      10,
+      19,
+      12
+    ],
+    "decision_lines": 176,
+    "actual_view_diagnostics_verified": true
+  },
+  "commits_performed": false,
+  "remote_submission_performed": false
+}
