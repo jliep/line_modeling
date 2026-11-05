@@ -1,0 +1,13 @@
+# Review before applying to the repository .gitignore.
+# These additions hide newly downloaded campaign outputs and fitted-chain files.
+# They do not delete files or stop explicitly tracked/force-added report artifacts.
+/analysis/results/**/samples.nc
+/analysis/results/**/sampling_checkpoint.npz
+/data/comprehensive_20261026/
+/data/parking_comparison_20261025/
+/data/rollout_jam_pilot_20261102/
+/data/rollout_pilot_20261025/
+/data/temperature_main_20261103/
+/data/temperature_pilot_20261102/
+/data/validation_sweep_2622435/
+/data/validation_sweep_2622435_n10/

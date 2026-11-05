@@ -1,0 +1,62 @@
+[
+  {
+    "test": "tests/stopping_rules.jl",
+    "exit_code": 0,
+    "seconds": 3.9,
+    "log": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/checkpoint_review_20261105/tests_stopping_rules.jl.log"
+  },
+  {
+    "test": "tests/rollout_budget_config.jl",
+    "exit_code": 0,
+    "seconds": 19.3,
+    "log": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/checkpoint_review_20261105/tests_rollout_budget_config.jl.log"
+  },
+  {
+    "test": "tests/finish_configuration.jl",
+    "exit_code": 0,
+    "seconds": 3.8,
+    "log": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/checkpoint_review_20261105/tests_finish_configuration.jl.log"
+  },
+  {
+    "test": "tests/parking.jl",
+    "exit_code": 0,
+    "seconds": 12.6,
+    "log": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/checkpoint_review_20261105/tests_parking.jl.log"
+  },
+  {
+    "test": "tests/stopping_run_loop.jl",
+    "exit_code": 0,
+    "seconds": 9.2,
+    "log": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/checkpoint_review_20261105/tests_stopping_run_loop.jl.log"
+  },
+  {
+    "test": "tests/rollout_choice.jl",
+    "exit_code": 0,
+    "seconds": 11.2,
+    "log": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/checkpoint_review_20261105/tests_rollout_choice.jl.log"
+  },
+  {
+    "test": "tests/prediction_budget.jl",
+    "exit_code": 0,
+    "seconds": 112.8,
+    "log": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/checkpoint_review_20261105/tests_prediction_budget.jl.log"
+  },
+  {
+    "test": "tests/prediction_selection.jl",
+    "exit_code": 0,
+    "seconds": 37.2,
+    "log": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/checkpoint_review_20261105/tests_prediction_selection.jl.log"
+  },
+  {
+    "test": "tests/prediction_timing.jl",
+    "exit_code": 0,
+    "seconds": 34.7,
+    "log": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/checkpoint_review_20261105/tests_prediction_timing.jl.log"
+  },
+  {
+    "test": "cluster/comprehensive_20261026/test_source.jl",
+    "exit_code": 0,
+    "seconds": 247.7,
+    "log": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/checkpoint_review_20261105/cluster_comprehensive_20261026_test_source.jl.log"
+  }
+]

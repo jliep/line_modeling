@@ -1,0 +1,282 @@
+{
+  "schema_version": "november_source_checkpoint_v1",
+  "created_utc": "2026-11-05T15:59:57.838305+00:00",
+  "package_scope": "Source/configuration/protocol metadata only; no participant CSVs, person-level predictive scores, fitted chains, or scientific result tables.",
+  "suggested_repository_destination": "analysis/validation_sweep/reproduction/november_20261105",
+  "external_logan_head": "45e3bed40e052d649964c952710ebcd64b4352ca",
+  "entries": [
+    {
+      "path": "full_update_20261105/analyze.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/analyze.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 9596,
+      "sha256": "435179c897e2ba2465ae151d009c2e542ac333064ed25fef34de2fc0c991f404"
+    },
+    {
+      "path": "full_update_20261105/audit.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/audit.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 6040,
+      "sha256": "a6c722fa761973e80e0e75418eb9e33c96306b8f5b70d8f02940665bc7ddb1be"
+    },
+    {
+      "path": "full_update_20261105/complete_case_followup.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/complete_case_followup.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 6164,
+      "sha256": "937150a5a998d8b258726300fa911191e7383362c27561df218ecf9f8e67c823"
+    },
+    {
+      "path": "full_update_20261105/finalize.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/finalize.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 7687,
+      "sha256": "0cc0d6b86bc113ccb68cb18dc79b4259cf195f65ed2a274f859462125f196cdf"
+    },
+    {
+      "path": "full_update_20261105/make_figures.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/make_figures.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 24918,
+      "sha256": "4320b7275e669b7fc5891c534265590f831ec4e8285e18b40ddcfc5ebcb21027"
+    },
+    {
+      "path": "full_update_20261105/make_followup_figures.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/make_followup_figures.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 8237,
+      "sha256": "bf4bb2a9dc54a82e56fa5bfb02232e6db89bbce7a9ddf47c1990b96cedd2feed"
+    },
+    {
+      "path": "full_update_20261105/ordinal_followup.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/ordinal_followup.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 5148,
+      "sha256": "b2dd68cc6c5a40781d571038f3afa5492b96f45f0c6ab47e6e116d264baaed01"
+    },
+    {
+      "path": "full_update_20261105/package_followup.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/package_followup.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 1645,
+      "sha256": "5a2443eb3abb3602e320a2d1b77317775c19f757fdd76d0e9d78a223611129de"
+    },
+    {
+      "path": "full_update_20261105/prepare_ordinal.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/prepare_ordinal.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 4165,
+      "sha256": "6ccdccce7a91135e0007cd7e38f934ae56b4222b559e0fdacf9dab281334467e"
+    },
+    {
+      "path": "full_update_20261105/refresh_correlations.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/refresh_correlations.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 6478,
+      "sha256": "de4d0d92540ca4d8d70cbabd035fb93a478d149654a0322429e91b16c6b5aa3a"
+    },
+    {
+      "path": "logan_comparison_20261103/continue_comparison.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/continue_comparison.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 12282,
+      "sha256": "eb16ace0018f04fc431b6a05b60bc9dd0d6d3a574021fba80d561b43f9a8572e"
+    },
+    {
+      "path": "logan_comparison_20261103/cv_core.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/cv_core.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 9936,
+      "sha256": "2b1d0956f37e04237c2e47cf97dbb4fc95c983f4fd641145876ac4573815165c"
+    },
+    {
+      "path": "logan_comparison_20261103/cv_queue.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/cv_queue.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 21759,
+      "sha256": "df67c69d1c7cbc7e51701529f7f924d249e68a5e73dbd42d6ff20c9e0c6b47d7"
+    },
+    {
+      "path": "logan_comparison_20261103/prepare_inputs.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/prepare_inputs.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 12717,
+      "sha256": "bdc159cb4154bf5c2704060e4a95dc33dd29b05e8861d40ef1b3eb270015b23e"
+    },
+    {
+      "path": "logan_comparison_20261103/stable_ordinal.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/stable_ordinal.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 1343,
+      "sha256": "f7261507e6c3821a12813b7cf43027849e88d5fdbfc9c6bfc14b3ff30b3e291d"
+    },
+    {
+      "path": "logan_comparison_20261103/summarize_cv.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/summarize_cv.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 8017,
+      "sha256": "d0174f10faa3bd0518c62823ba38c228076b41f6f2c3118d5e3187e0897e640a"
+    },
+    {
+      "path": "logan_comparison_20261103/test_continuation.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/test_continuation.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 2120,
+      "sha256": "83de57646ae83b9b36579a9d7f3d7f112a0efea843eed330f03913788cbc75e0"
+    },
+    {
+      "path": "logan_comparison_20261103/test_cv.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/test_cv.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 8877,
+      "sha256": "63fc5f2c0fb8e22c268f56a274aa9bb58fd97ecaf653b505c390c5db7acddb72"
+    },
+    {
+      "path": "logan_comparison_20261103/validate_inputs.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/validate_inputs.py",
+      "role": "analysis source or synthetic test",
+      "size_bytes": 3293,
+      "sha256": "fbe3f641b3686328031bc19a40483e1349448e6ce8a73c29b87eb6b6453692af"
+    },
+    {
+      "path": "full_update_20261105/interactive_check.js",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/interactive_check.js",
+      "role": "interactive figure source; external HTML and data required",
+      "size_bytes": 14925,
+      "sha256": "b0e97b233420931b1fbe72aa1de8ed18d616cb36a1871803fd81db30ff7ec581"
+    },
+    {
+      "path": "comprehensive_analysis_20261102/analyze.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/comprehensive_analysis_20261102/analyze.py",
+      "role": "shared November dependency",
+      "size_bytes": 24389,
+      "sha256": "29edd92e643e200d5e5466cd6bf87c947020ecf528234bd0da8ea6eea5efa4ea"
+    },
+    {
+      "path": "comprehensive_analysis_20261102/test_analyze.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/comprehensive_analysis_20261102/test_analyze.py",
+      "role": "shared November dependency",
+      "size_bytes": 2699,
+      "sha256": "0bee83d217697c8d6a875fac607c11053cf98dabcdb9b60a03ac7e5034765612"
+    },
+    {
+      "path": "comprehensive_analysis_20261102/freeze_protocol.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/comprehensive_analysis_20261102/freeze_protocol.py",
+      "role": "shared November dependency",
+      "size_bytes": 4229,
+      "sha256": "2c1d0cf9c452d872a94bc7012cebfa3536d76c36ae19c3965cd6951459e58340"
+    },
+    {
+      "path": "completed_focus_20261103/data/build_expanded.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/completed_focus_20261103/data/build_expanded.py",
+      "role": "shared November dependency",
+      "size_bytes": 16440,
+      "sha256": "0aeb39dd9ddcbd99632818799d8353c34502558a47c1d0826771b6aca2f6ba3a"
+    },
+    {
+      "path": "provenance/logan_comparison_20261103/inputs/analysis_protocol.json",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/inputs/analysis_protocol.json",
+      "role": "immutable input metadata; private CSVs intentionally excluded",
+      "size_bytes": 3243,
+      "sha256": "369a5e3084ec78aaba999436d1c1f99b21cac89e477704aa3d3c001ba9750d45"
+    },
+    {
+      "path": "provenance/logan_comparison_20261103/inputs/manifest.json",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/inputs/manifest.json",
+      "role": "immutable input metadata; private CSVs intentionally excluded",
+      "size_bytes": 12415,
+      "sha256": "4696f8ad2e02633d733939060fc93638462b29e02d7094deac9e2fcdab1391e8"
+    },
+    {
+      "path": "provenance/logan_comparison_20261103/inputs/fit_readiness.json",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/inputs/fit_readiness.json",
+      "role": "immutable input metadata; private CSVs intentionally excluded",
+      "size_bytes": 5590,
+      "sha256": "bf10275672ee00b0db35e985c00e8b037403cbefc64a03171e55fc6e107fe3b5"
+    },
+    {
+      "path": "provenance/full_update_20261105/ordinal_inputs/analysis_protocol.json",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/ordinal_inputs/analysis_protocol.json",
+      "role": "immutable input metadata; private CSVs intentionally excluded",
+      "size_bytes": 3243,
+      "sha256": "369a5e3084ec78aaba999436d1c1f99b21cac89e477704aa3d3c001ba9750d45"
+    },
+    {
+      "path": "provenance/full_update_20261105/ordinal_inputs/manifest.json",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/ordinal_inputs/manifest.json",
+      "role": "immutable input metadata; private CSVs intentionally excluded",
+      "size_bytes": 15074,
+      "sha256": "62c73aefd9531fb26f44cb93a11399facfdd77857524d725001fb4bd22d0d358"
+    },
+    {
+      "path": "provenance/full_update_20261105/ordinal_inputs/fit_readiness.json",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/ordinal_inputs/fit_readiness.json",
+      "role": "immutable input metadata; private CSVs intentionally excluded",
+      "size_bytes": 7705,
+      "sha256": "2c71c26635482664b6b6442872313ecf2fa3ff870d8c74107841719567809c22"
+    },
+    {
+      "path": "provenance/logan_comparison_20261103/primary_horizon1000_all_v2/queue_config.json",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/primary_horizon1000_all_v2/queue_config.json",
+      "role": "completed-fit configuration snapshot; do not execute in place",
+      "size_bytes": 10347,
+      "sha256": "7dc075908b201f88196d9da1220c1c32df6c8c0532cb0316988bb29ea579366b"
+    },
+    {
+      "path": "provenance/logan_comparison_20261103/reference_horizon1000_all_v2/queue_config.json",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/reference_horizon1000_all_v2/queue_config.json",
+      "role": "completed-fit configuration snapshot; do not execute in place",
+      "size_bytes": 9082,
+      "sha256": "f72f7b362ab2479d85d7aa850a1a17755f34682d5a24870179bf531b5804cdf3"
+    },
+    {
+      "path": "provenance/logan_comparison_20261103/combined_horizon1000_all/queue_config.json",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/combined_horizon1000_all/queue_config.json",
+      "role": "completed-fit configuration snapshot; do not execute in place",
+      "size_bytes": 8375,
+      "sha256": "43416855681240cd7fd606fb7e75191777a203ff8ed48f27b880d1b70c1ba905"
+    },
+    {
+      "path": "provenance/full_update_20261105/ordinal_warm_cap1000_all/queue_config.json",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/full_update_20261105/ordinal_warm_cap1000_all/queue_config.json",
+      "role": "completed-fit configuration snapshot; do not execute in place",
+      "size_bytes": 9512,
+      "sha256": "99b5cf3d69cd309d791b604375b1b1f0534074b85075485ef0a469a4213b8b8d"
+    },
+    {
+      "path": "external_logan_snapshot/pyproject.toml",
+      "original_path": "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/pyproject.toml",
+      "role": "external Logan dependency snapshot; not a complete installation",
+      "size_bytes": 1347,
+      "sha256": "c9da1359f166c51b79a6b91bbc5662996d25cf43283bacd4bb7b788eb10f2fdd"
+    },
+    {
+      "path": "external_logan_snapshot/uv.lock",
+      "original_path": "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/uv.lock",
+      "role": "external Logan dependency snapshot; not a complete installation",
+      "size_bytes": 380343,
+      "sha256": "620950810bd7190cce39a97488cc69610d771d5613472b1ad6e838448cab47ee"
+    },
+    {
+      "path": "external_logan_snapshot/src/line_cutting/models/ordinal.py",
+      "original_path": "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/src/line_cutting/models/ordinal.py",
+      "role": "external Logan dependency snapshot; not a complete installation",
+      "size_bytes": 10143,
+      "sha256": "99157a3d0e272767c80e3b2eca8c91a6aa0d4aa00ee8e823dd20aafb0cd65a7d"
+    },
+    {
+      "path": "external_logan_snapshot/src/line_cutting/models/util.py",
+      "original_path": "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/src/line_cutting/models/util.py",
+      "role": "external Logan dependency snapshot; not a complete installation",
+      "size_bytes": 893,
+      "sha256": "a16e47e9979a82e5fe9fd7f7b67e3cf2c636af84a9fcf944cb573085547efb31"
+    },
+    {
+      "path": "assemble_analysis_source_package.py",
+      "original_path": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/checkpoint_review_20261105/assemble_analysis_source_package.py",
+      "role": "package assembly source; expects original WORK layout",
+      "size_bytes": 3685,
+      "sha256": "19e676eca5512b8008c8d071d928b2d34e64b2237cd349e59cca0235a0255f9e"
+    }
+  ]
+}

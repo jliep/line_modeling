@@ -1,5 +1,9 @@
 # STATUS — line-cutting model
 
+## Current handoff — 5 November 2026
+
+Read [docs/CONTEXT_2026-11-05.md](docs/CONTEXT_2026-11-05.md) for current campaigns, results, outstanding diagnostics and continuation paths. The entries below are historical. See [the checkpoint and cleanup plan](docs/CHECKPOINT_AND_CLEANUP_2026-11-05.md) before staging files or deleting outputs.
+
 ## 2026-10-15 — n=50 extension
 - L0_ghost, L1h_ghost, L2h_ghost, realL1_fixed: 50 runs/map (runs 0-49), same frozen config as July (D7), canonical seeds, RUN_OFFSET 10-45.
 - realL2_fixed: 1300/1400 at this download; 12 hard maps incomplete (35-49/50), still running. Re-download + re-flatten when done; until then compare real L2 only on its first 10 runs or flag unequal n.

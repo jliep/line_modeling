@@ -1,0 +1,14 @@
+{
+  "status": "PROPOSED_NOT_LAUNCHED",
+  "purpose": "Investigate convergence warnings before interpreting the warm-L1 paired contrasts",
+  "models": ["H1_b7_T02", "H2_b7_T02", "H7_b7_T02"],
+  "folds": [0, 4],
+  "suggested_n_chains": 4,
+  "suggested_num_warmup": 2000,
+  "suggested_num_samples": 2000,
+  "target_accept": 0.99,
+  "retain": "Original frozen participant folds, training-only standardization, likelihood, covariates, source inputs and old outputs",
+  "namespace": "A fresh validation queue; never overwrite completed short fits",
+  "afterward": "Recheck sampler diagnostics and participant-paired predictions, then assess other reference/model folds as needed",
+  "limit": "Six repaired fits do not establish convergence of the remaining panel. No new sampling was performed."
+}

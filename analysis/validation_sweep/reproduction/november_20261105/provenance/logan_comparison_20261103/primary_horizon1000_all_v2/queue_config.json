@@ -1,0 +1,316 @@
+{
+  "chain_method": "sequential",
+  "created_utc": "2026-11-03T14:21:26.347183+00:00",
+  "hashes": {
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/cv_core.py": "2b1d0956f37e04237c2e47cf97dbb4fc95c983f4fd641145876ac4573815165c",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/cv_queue.py": "df67c69d1c7cbc7e51701529f7f924d249e68a5e73dbd42d6ff20c9e0c6b47d7",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/inputs/actual_main_nonrepeat_trials.csv": "c73226f5546647c686cf4af18e526d0c0134d185c89f2a6f3d8e536ff2cce5c7",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/inputs/analysis_protocol.json": "369a5e3084ec78aaba999436d1c1f99b21cac89e477704aa3d3c001ba9750d45",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/inputs/fit_readiness.json": "bf10275672ee00b0db35e985c00e8b037403cbefc64a03171e55fc6e107fe3b5",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/inputs/manifest.json": "4696f8ad2e02633d733939060fc93638462b29e02d7094deac9e2fcdab1391e8",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/inputs/model_scores_horizon1000.csv": "d8d9420a1bfc9a12c3cdd703a59afb4e13bd3ab39d1338d9af217e7336fb3727",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/inputs/original_covariates.csv": "6028b28e6fbc0950e4cdc77988fe7c71d90ff3997c5f393b9ce6360171c7e7ac",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/inputs/participant_folds.csv": "7e92a10dbc484cc36a351f61013152f9a96ef9017482a3fbe11b30c1673cf302",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/stable_ordinal.py": "f7261507e6c3821a12813b7cf43027849e88d5fdbfc9c6bfc14b3ff30b3e291d",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/summarize_cv.py": "d0174f10faa3bd0518c62823ba38c228076b41f6f2c3118d5e3187e0897e640a",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/validate_inputs.py": "fbe3f641b3686328031bc19a40483e1349448e6ce8a73c29b87eb6b6453692af",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/pyproject.toml": "c9da1359f166c51b79a6b91bbc5662996d25cf43283bacd4bb7b788eb10f2fdd",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/src/line_cutting/models/ordinal.py": "99157a3d0e272767c80e3b2eca8c91a6aa0d4aa00ee8e823dd20aafb0cd65a7d",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/src/line_cutting/models/util.py": "a16e47e9979a82e5fe9fd7f7b67e3cf2c636af84a9fcf944cb573085547efb31",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/uv.lock": "620950810bd7190cce39a97488cc69610d771d5613472b1ad6e838448cab47ee"
+  },
+  "inputs": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/inputs",
+  "integration_blocks": 2,
+  "integration_particles": 128,
+  "integration_seed": 20261103,
+  "interpretation": "Exploratory fixed-fold new-participant CV; inspect sampler and integration diagnostics",
+  "jobs": [
+    {
+      "fold": 0,
+      "id": "H1_b7__all__fold0",
+      "model": "H1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "L0__all__fold0",
+      "model": "L0",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "H1_b1_nearest__all__fold0",
+      "model": "H1_b1_nearest",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "H1_b1_queue__all__fold0",
+      "model": "H1_b1_queue",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "H2_b7__all__fold0",
+      "model": "H2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "H7_b7__all__fold0",
+      "model": "H7_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "R1_b7__all__fold0",
+      "model": "R1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "R2_b7__all__fold0",
+      "model": "R2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "H1_b7__all__fold1",
+      "model": "H1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "L0__all__fold1",
+      "model": "L0",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "H1_b1_nearest__all__fold1",
+      "model": "H1_b1_nearest",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "H1_b1_queue__all__fold1",
+      "model": "H1_b1_queue",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "H2_b7__all__fold1",
+      "model": "H2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "H7_b7__all__fold1",
+      "model": "H7_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "R1_b7__all__fold1",
+      "model": "R1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "R2_b7__all__fold1",
+      "model": "R2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "H1_b7__all__fold2",
+      "model": "H1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "L0__all__fold2",
+      "model": "L0",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "H1_b1_nearest__all__fold2",
+      "model": "H1_b1_nearest",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "H1_b1_queue__all__fold2",
+      "model": "H1_b1_queue",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "H2_b7__all__fold2",
+      "model": "H2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "H7_b7__all__fold2",
+      "model": "H7_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "R1_b7__all__fold2",
+      "model": "R1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "R2_b7__all__fold2",
+      "model": "R2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "H1_b7__all__fold3",
+      "model": "H1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "L0__all__fold3",
+      "model": "L0",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "H1_b1_nearest__all__fold3",
+      "model": "H1_b1_nearest",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "H1_b1_queue__all__fold3",
+      "model": "H1_b1_queue",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "H2_b7__all__fold3",
+      "model": "H2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "H7_b7__all__fold3",
+      "model": "H7_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "R1_b7__all__fold3",
+      "model": "R1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "R2_b7__all__fold3",
+      "model": "R2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "H1_b7__all__fold4",
+      "model": "H1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "L0__all__fold4",
+      "model": "L0",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "H1_b1_nearest__all__fold4",
+      "model": "H1_b1_nearest",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "H1_b1_queue__all__fold4",
+      "model": "H1_b1_queue",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "H2_b7__all__fold4",
+      "model": "H2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "H7_b7__all__fold4",
+      "model": "H7_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "R1_b7__all__fold4",
+      "model": "R1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "R2_b7__all__fold4",
+      "model": "R2_b7",
+      "subset": "all"
+    }
+  ],
+  "logan_repo": "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting",
+  "model_priors": "unchanged Logan country-specific model; Normal intercept, Student-t14 individual slopes",
+  "models": [
+    "H1_b7",
+    "L0",
+    "H1_b1_nearest",
+    "H1_b1_queue",
+    "H2_b7",
+    "H7_b7",
+    "R1_b7",
+    "R2_b7"
+  ],
+  "n_chains": 2,
+  "num_samples": 500,
+  "num_warmup": 500,
+  "policy": "horizon1000",
+  "preprocessing": "Training-trial mean and sample SD(ddof=1), applied unchanged to held-out trials",
+  "python": "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/.venv/bin/python",
+  "queue": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/primary_horizon1000_all_v2",
+  "schema_version": "grouped_ordinal_cv_v1",
+  "scientific_interpreter_probe": {
+    "executable": "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/.venv/bin/python",
+    "jax": "0.10.0",
+    "numpyro": "0.21.0",
+    "prefix": "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/.venv"
+  },
+  "score": "joint per-participant log predictive density integrated over posterior and new-person effects",
+  "seed": 1234,
+  "short_fit": true,
+  "simulation_prefixes": {
+    "H1_b1_nearest": 20,
+    "H1_b1_queue": 20,
+    "H1_b7": 20,
+    "H2_b7": 20,
+    "H7_b7": 20,
+    "L0": 20,
+    "R1_b7": 4,
+    "R2_b7": 4,
+    "joe_2023": null,
+    "legacy_fullinfo_original": 5,
+    "old_L0_n50": 20,
+    "old_L1h_n50": 20,
+    "old_realL1_fixed_n50": 20
+  },
+  "statistical_target": "Predict all held-out responses of new participants within represented countries on the same stimuli",
+  "subset": "all",
+  "target_accept": 0.99
+}

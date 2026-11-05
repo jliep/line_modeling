@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source_commit": "2622435",
+  "new_tag_template": "{name}_ghost_2622435_20261023",
+  "new_runs_per_map": 10,
+  "historical": [
+    {
+      "model": "old_L0_n50",
+      "path": "data/simulations/L0_ghost_flat/raw",
+      "expected_runs": 50,
+      "level": 0,
+      "depth": 0,
+      "matched_model": "old_L0_matched5"
+    },
+    {
+      "model": "old_L1h_n50",
+      "path": "data/simulations/L1h_ghost_flat/raw",
+      "expected_runs": 50,
+      "level": 0,
+      "depth": 1,
+      "matched_model": "old_L1h_matched5"
+    },
+    {
+      "model": "old_L2h_n50",
+      "path": "data/simulations/L2h_ghost_flat/raw",
+      "expected_runs": 50,
+      "level": 1,
+      "depth": 1,
+      "matched_model": "old_L2h_matched5"
+    },
+    {
+      "model": "legacy_fullinfo_original",
+      "path": "data/simulations/joe_1_02-06/raw",
+      "expected_runs": 5,
+      "note": "Original joe label in compare_models.ipynb; sparse raw metadata. Full information, fixed order, L0 according to notebook."
+    },
+    {
+      "model": "legacy_fullinfo_reverted",
+      "path": "data/simulations/joe_reverted_03-03/raw",
+      "expected_runs": 5,
+      "note": "Raw metadata records full information, fixed order, L0, A-star. Not the published Joe2023 score."
+    }
+  ],
+  "joe_reference": {
+    "path": "analysis/logan_pipeline/model_scores.csv",
+    "column": "joe",
+    "model": "joe_2023",
+    "note": "Frozen published Joe2023 scores copied from Logan per-stimulus-measures.csv; other columns in this old file are not used."
+  }
+}

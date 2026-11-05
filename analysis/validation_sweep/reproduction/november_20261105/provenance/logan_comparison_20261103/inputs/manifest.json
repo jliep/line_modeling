@@ -1,0 +1,236 @@
+{
+  "created_utc": "2026-11-03T12:33:17.868283+00:00",
+  "schema_version": "comparison_ordinal_v2",
+  "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+  "policies": [
+    "horizon1000",
+    "map_scaled4"
+  ],
+  "selected_models": [
+    "L0",
+    "H1_b7",
+    "H1_b1_nearest",
+    "H1_b1_queue",
+    "H2_b7",
+    "H7_b7",
+    "R1_b7",
+    "R2_b7",
+    "old_L0_n50",
+    "old_L1h_n50",
+    "old_realL1_fixed_n50",
+    "legacy_fullinfo_original",
+    "joe_2023"
+  ],
+  "n_maps": 28,
+  "n_stimuli": 39,
+  "n_selected_stimuli": 20,
+  "n_trials": 25116,
+  "n_participants": 1932,
+  "n_countries": 20,
+  "balanced_prefix_per_model": {
+    "L0": 20,
+    "H1_b7": 20,
+    "H1_b1_nearest": 20,
+    "H1_b1_queue": 20,
+    "H2_b7": 20,
+    "H7_b7": 20,
+    "R1_b7": 4,
+    "R2_b7": 4,
+    "old_L0_n50": 20,
+    "old_L1h_n50": 20,
+    "old_realL1_fixed_n50": 20,
+    "legacy_fullinfo_original": 5,
+    "joe_2023": null
+  },
+  "model_provenance": {
+    "L0": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "reference_comparison_prefix": 20
+    },
+    "H1_b7": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "reference_comparison_prefix": 20
+    },
+    "H1_b1_nearest": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "reference_comparison_prefix": 20
+    },
+    "H1_b1_queue": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "reference_comparison_prefix": 20
+    },
+    "H2_b7": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "reference_comparison_prefix": 20
+    },
+    "H7_b7": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "reference_comparison_prefix": 20
+    },
+    "R1_b7": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 4,
+      "maps": 28,
+      "n_runs": 112,
+      "reference_comparison_prefix": 4
+    },
+    "R2_b7": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 4,
+      "maps": 28,
+      "n_runs": 112,
+      "reference_comparison_prefix": 4
+    },
+    "old_L0_n50": {
+      "family": "historical_ghost",
+      "source_commit": null,
+      "dataset_path": "data/simulations/L0_ghost_flat/raw",
+      "runs_per_map": 20,
+      "note": "Only the first canonical prefix is used; model label preserves the original pool identity.",
+      "maps": 28,
+      "n_runs": 560,
+      "original_pool_runs_per_map": 50
+    },
+    "old_L1h_n50": {
+      "family": "historical_ghost",
+      "source_commit": null,
+      "dataset_path": "data/simulations/L1h_ghost_flat/raw",
+      "runs_per_map": 20,
+      "note": "Only the first canonical prefix is used; model label preserves the original pool identity.",
+      "maps": 28,
+      "n_runs": 560,
+      "original_pool_runs_per_map": 50
+    },
+    "old_realL1_fixed_n50": {
+      "family": "historical_ghost",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "original_pool_runs_per_map": 50,
+      "note": "Only the first canonical prefix is used; model label preserves the original pool identity."
+    },
+    "legacy_fullinfo_original": {
+      "family": "historical_ghost",
+      "source_commit": null,
+      "dataset_path": "data/simulations/joe_1_02-06/raw",
+      "runs_per_map": 5,
+      "note": "Only the first canonical prefix is used; model label preserves the original pool identity.",
+      "maps": 28,
+      "n_runs": 140,
+      "original_pool_runs_per_map": 5
+    },
+    "joe_2023": {
+      "family": "published_reference",
+      "fixed_score": true,
+      "runs_per_map": null,
+      "source_file": "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/data/per-stimulus-measures.csv",
+      "score_column": "univ.agg.welfare",
+      "note": "Original published predictor, not a full-information simulation estimate. No run uncertainty available."
+    }
+  },
+  "input_validation": "All six current focus conditions have20runs/map; rollouts usefirst4; historicalbenchmarksfirst20; full-informationJoe5. Canonicalseeds matched. PublishedJoe heldfixed.",
+  "scoring": "U_AW=(sum(line)-sum(capped agent deposit times))/max(line), averaged withinmap. Unfinished agents scored atcap; observed successes also capped.",
+  "uncertainty": "Simulation score estimates are fixed predictors within each ordinalfit. Crossvalidation quantifies heldout human predictions, not simulation MonteCarlo uncertainty.",
+  "covariates": "Original Logan3controlcovariates unchanged. No standardization in theseexports; CVmustscale ontrainingtrialsonly.",
+  "comparison_protocol": "Frozen Nov2 five-fold participant-groupedCV stratifiedbycountry, samefoldseverymodel; heldoutparticipant effectsintegratedfromcountrydistributions.",
+  "original_comparison": "Logan quickcompare scripts usepointwisePSIS-LOO deltaELPDvsL1h. Thoseare notdecisiverankingswhenPareto-k warningsoccur; frozenCVtargetdiffers(newparticipants).",
+  "inputs_sha256": {
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/completed_focus_20261103/data/manifest.json": "ca39bb238ae2f4d4735dfb5e971a8e5ad670c00b2e7a190a14f2b71938f3af69",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/completed_focus_20261103/data/fit_outcomes.csv": "dcfea9e13065055b35273fd9428d46d9cc6dc80ef6b5b96136215f8ccff28d04",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/completed_focus_20261103/data/map_scores.csv": "84bfa2938ad966fa31bcfda59d7cecb72091b1bc3715a7dfbc06203f2cc272e9",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/model-validation/analysis/results/meeting_2622435_n5/20261024T190437381011Z/score_snapshot/run_outcomes.csv": "b00cee32b902654acf63849723ef5a219c6e682c4088a6f4c693acf7bb6d8145",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/model-validation/data/scenarios/scenario_lookup.csv": "272707527eb0dbd9cee9af06908b99b5544021ca6fdf95f4f24c79c73b0c88cc",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/model-validation/data/scenarios/completion_times.csv": "a4632aa744b421cbb60829976481a21b568d977d80e84e2e5a1745570470951e",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/model-validation/analysis/results/reproduction_2622435/20261024T135604018338Z/crosscultural_provenance/actual_main_nonrepeat_trials.csv": "c73226f5546647c686cf4af18e526d0c0134d185c89f2a6f3d8e536ff2cce5c7",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/comprehensive_analysis_20261102/protocol/analysis_protocol.json": "369a5e3084ec78aaba999436d1c1f99b21cac89e477704aa3d3c001ba9750d45",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/comprehensive_analysis_20261102/protocol/participant_folds.csv": "7e92a10dbc484cc36a351f61013152f9a96ef9017482a3fbe11b30c1673cf302",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/prepare_inputs.py": "bdc159cb4154bf5c2704060e4a95dc33dd29b05e8861d40ef1b3eb270015b23e",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/data/per-stimulus-measures.csv": "80e3f4605af2172fff1a383c0637e68b708b36f16aaa8f3758443522649a61aa",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/data/map-features.csv": "68d723501c3bc637a77320a9359337d1ac487018a5730c6cd80779e65d1b6814",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/data/starting-positions.csv": "c435de51e6e0e7f855bd782345b8bedac32ac4eaa5e1a6daeed51faa78106319",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/src/line_cutting/models/ordinal.py": "99157a3d0e272767c80e3b2eca8c91a6aa0d4aa00ee8e823dd20aafb0cd65a7d",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/src/line_cutting/models/util.py": "a16e47e9979a82e5fe9fd7f7b67e3cf2c636af84a9fcf944cb573085547efb31",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/src/line_cutting/models/pipeline.py": "06715fb0f3faa9d29b2db6fff08e36bd0853e579486fab289566066a03ac4e62",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/src/line_cutting/models/inference_data.py": "0e46c8eab5278f1dacc8986c85525a5d9f9abb36c947242f7729ded6ce21f85e",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/src/line_cutting/analysis/io.py": "610b09c2e1321e0793abba248daf93354b5a783af1ea9f3d8a8b2e4c6dc7dd21",
+    "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/src/line_cutting/analysis/stimulus_selection.py": "acc089a0e712f40e7291b8392750c21baa7fa3789db298e3fa5cafb92d64b493"
+  },
+  "validated_worker_receipts": 3620,
+  "tables": {
+    "model_scores_horizon1000.csv": {
+      "policy": "horizon1000",
+      "sha256": "d8d9420a1bfc9a12c3cdd703a59afb4e13bd3ab39d1338d9af217e7336fb3727",
+      "ready_models": [
+        "L0",
+        "H1_b7",
+        "H1_b1_nearest",
+        "H1_b1_queue",
+        "H2_b7",
+        "H7_b7",
+        "R1_b7",
+        "R2_b7",
+        "old_L0_n50",
+        "old_L1h_n50",
+        "old_realL1_fixed_n50",
+        "legacy_fullinfo_original",
+        "joe_2023"
+      ]
+    },
+    "model_scores_map_scaled4.csv": {
+      "policy": "map_scaled4",
+      "sha256": "e45b2ac7015bd923c95c5d8782eeaa374254a733f9935c2379ff323a6564d5af",
+      "ready_models": [
+        "L0",
+        "H1_b7",
+        "H1_b1_nearest",
+        "H1_b1_queue",
+        "H2_b7",
+        "H7_b7",
+        "R1_b7",
+        "R2_b7",
+        "old_L0_n50",
+        "old_L1h_n50",
+        "old_realL1_fixed_n50",
+        "legacy_fullinfo_original",
+        "joe_2023"
+      ]
+    }
+  },
+  "outputs_sha256": {
+    "trials_with_original_covariates.csv": "044c1600216f01d4c35b1cb46b4d86026ec4d24806fa50c12a158e4433c0beed",
+    "model_scores_horizon1000.csv": "d8d9420a1bfc9a12c3cdd703a59afb4e13bd3ab39d1338d9af217e7336fb3727",
+    "coverage.csv": "38ebe85f3c9050b8cc110c76d1e467615f29d56096ebda8610d96a1158365a6c",
+    "model_scores_map_scaled4.csv": "e45b2ac7015bd923c95c5d8782eeaa374254a733f9935c2379ff323a6564d5af",
+    "map_scores.csv": "2f24689ea6d598e303b3e75f022a0606f0ed17fccd26bc3f820a91891b3d2475",
+    "original_covariates.csv": "6028b28e6fbc0950e4cdc77988fe7c71d90ff3997c5f393b9ce6360171c7e7ac",
+    "actual_main_nonrepeat_trials.csv": "c73226f5546647c686cf4af18e526d0c0134d185c89f2a6f3d8e536ff2cce5c7",
+    "participant_folds.csv": "7e92a10dbc484cc36a351f61013152f9a96ef9017482a3fbe11b30c1673cf302",
+    "validation_checks.csv": "3e7109e81b42355c8450ee3f2b0f50fa3b0eea41dc2e38ee14bf02658b5fed97"
+  }
+}

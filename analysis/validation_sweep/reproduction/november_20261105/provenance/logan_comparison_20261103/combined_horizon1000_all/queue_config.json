@@ -1,0 +1,416 @@
+{
+  "jobs": [
+    {
+      "fold": 0,
+      "id": "H1_b7__all__fold0",
+      "model": "H1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "L0__all__fold0",
+      "model": "L0",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "H1_b1_nearest__all__fold0",
+      "model": "H1_b1_nearest",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "H1_b1_queue__all__fold0",
+      "model": "H1_b1_queue",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "H2_b7__all__fold0",
+      "model": "H2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "H7_b7__all__fold0",
+      "model": "H7_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "R1_b7__all__fold0",
+      "model": "R1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "R2_b7__all__fold0",
+      "model": "R2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "H1_b7__all__fold1",
+      "model": "H1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "L0__all__fold1",
+      "model": "L0",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "H1_b1_nearest__all__fold1",
+      "model": "H1_b1_nearest",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "H1_b1_queue__all__fold1",
+      "model": "H1_b1_queue",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "H2_b7__all__fold1",
+      "model": "H2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "H7_b7__all__fold1",
+      "model": "H7_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "R1_b7__all__fold1",
+      "model": "R1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "R2_b7__all__fold1",
+      "model": "R2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "H1_b7__all__fold2",
+      "model": "H1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "L0__all__fold2",
+      "model": "L0",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "H1_b1_nearest__all__fold2",
+      "model": "H1_b1_nearest",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "H1_b1_queue__all__fold2",
+      "model": "H1_b1_queue",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "H2_b7__all__fold2",
+      "model": "H2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "H7_b7__all__fold2",
+      "model": "H7_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "R1_b7__all__fold2",
+      "model": "R1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "R2_b7__all__fold2",
+      "model": "R2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "H1_b7__all__fold3",
+      "model": "H1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "L0__all__fold3",
+      "model": "L0",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "H1_b1_nearest__all__fold3",
+      "model": "H1_b1_nearest",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "H1_b1_queue__all__fold3",
+      "model": "H1_b1_queue",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "H2_b7__all__fold3",
+      "model": "H2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "H7_b7__all__fold3",
+      "model": "H7_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "R1_b7__all__fold3",
+      "model": "R1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "R2_b7__all__fold3",
+      "model": "R2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "H1_b7__all__fold4",
+      "model": "H1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "L0__all__fold4",
+      "model": "L0",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "H1_b1_nearest__all__fold4",
+      "model": "H1_b1_nearest",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "H1_b1_queue__all__fold4",
+      "model": "H1_b1_queue",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "H2_b7__all__fold4",
+      "model": "H2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "H7_b7__all__fold4",
+      "model": "H7_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "R1_b7__all__fold4",
+      "model": "R1_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "R2_b7__all__fold4",
+      "model": "R2_b7",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "old_L0_n50__all__fold0",
+      "model": "old_L0_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "old_L1h_n50__all__fold0",
+      "model": "old_L1h_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "old_realL1_fixed_n50__all__fold0",
+      "model": "old_realL1_fixed_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "legacy_fullinfo_original__all__fold0",
+      "model": "legacy_fullinfo_original",
+      "subset": "all"
+    },
+    {
+      "fold": 0,
+      "id": "joe_2023__all__fold0",
+      "model": "joe_2023",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "old_L0_n50__all__fold1",
+      "model": "old_L0_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "old_L1h_n50__all__fold1",
+      "model": "old_L1h_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "old_realL1_fixed_n50__all__fold1",
+      "model": "old_realL1_fixed_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "legacy_fullinfo_original__all__fold1",
+      "model": "legacy_fullinfo_original",
+      "subset": "all"
+    },
+    {
+      "fold": 1,
+      "id": "joe_2023__all__fold1",
+      "model": "joe_2023",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "old_L0_n50__all__fold2",
+      "model": "old_L0_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "old_L1h_n50__all__fold2",
+      "model": "old_L1h_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "old_realL1_fixed_n50__all__fold2",
+      "model": "old_realL1_fixed_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "legacy_fullinfo_original__all__fold2",
+      "model": "legacy_fullinfo_original",
+      "subset": "all"
+    },
+    {
+      "fold": 2,
+      "id": "joe_2023__all__fold2",
+      "model": "joe_2023",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "old_L0_n50__all__fold3",
+      "model": "old_L0_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "old_L1h_n50__all__fold3",
+      "model": "old_L1h_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "old_realL1_fixed_n50__all__fold3",
+      "model": "old_realL1_fixed_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "legacy_fullinfo_original__all__fold3",
+      "model": "legacy_fullinfo_original",
+      "subset": "all"
+    },
+    {
+      "fold": 3,
+      "id": "joe_2023__all__fold3",
+      "model": "joe_2023",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "old_L0_n50__all__fold4",
+      "model": "old_L0_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "old_L1h_n50__all__fold4",
+      "model": "old_L1h_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "old_realL1_fixed_n50__all__fold4",
+      "model": "old_realL1_fixed_n50",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "legacy_fullinfo_original__all__fold4",
+      "model": "legacy_fullinfo_original",
+      "subset": "all"
+    },
+    {
+      "fold": 4,
+      "id": "joe_2023__all__fold4",
+      "model": "joe_2023",
+      "subset": "all"
+    }
+  ],
+  "models": [
+    "H1_b7",
+    "L0",
+    "H1_b1_nearest",
+    "H1_b1_queue",
+    "H2_b7",
+    "H7_b7",
+    "R1_b7",
+    "R2_b7",
+    "old_L0_n50",
+    "old_L1h_n50",
+    "old_realL1_fixed_n50",
+    "legacy_fullinfo_original",
+    "joe_2023"
+  ],
+  "policy": "horizon1000",
+  "postprocessing_only": true,
+  "source_queue_configs": [
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/primary_horizon1000_all_v2/queue_config.json",
+    "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103/reference_horizon1000_all_v2/queue_config.json"
+  ],
+  "subset": "all"
+}

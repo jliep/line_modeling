@@ -1,0 +1,48 @@
+{
+  "created_utc": "2026-11-05T16:01:19.544869+00:00",
+  "total_passed": 148,
+  "mcmc_launched": false,
+  "remote_commands_launched": false,
+  "tests": [
+    {
+      "suite": "Logan participant CV and continuation",
+      "cwd": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/logan_comparison_20261103",
+      "command": "PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/tmp/lines-mpl-checkpoint '/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/.venv/bin/python' -m unittest -v test_cv test_continuation",
+      "tests": 13,
+      "exit_code": 0,
+      "result": "OK"
+    },
+    {
+      "suite": "Shared scientific and bootstrap checks",
+      "cwd": "/Users/lie-panis/.codex/.chatgpt-projects/g-p-6ab62868d15c81918e565a534858937c/work/comprehensive_analysis_20261102",
+      "command": "PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/tmp/lines-mpl-checkpoint '/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/.venv/bin/python' -m unittest -v test_analyze",
+      "tests": 6,
+      "exit_code": 0,
+      "result": "OK"
+    },
+    {
+      "suite": "Validation sweep",
+      "cwd": "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/model-validation",
+      "command": "PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/tmp/lines-mpl-checkpoint '/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/.venv/bin/python' -m unittest discover -s analysis/validation_sweep/tests -v",
+      "tests": 78,
+      "exit_code": 0,
+      "result": "OK"
+    },
+    {
+      "suite": "Comprehensive campaign focus and sync",
+      "cwd": "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/model-validation",
+      "command": "PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/tmp/lines-mpl-checkpoint '/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/.venv/bin/python' -m unittest discover -s cluster/comprehensive_20261026 -p 'test_*.py' -v",
+      "tests": 39,
+      "exit_code": 0,
+      "result": "OK"
+    },
+    {
+      "suite": "Temperature main kit",
+      "cwd": "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/model-validation",
+      "command": "PYTHONDONTWRITEBYTECODE=1 MPLCONFIGDIR=/tmp/lines-mpl-checkpoint '/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/.venv/bin/python' -m unittest discover -s cluster/temperature_main_20261103 -p 'test_*.py' -v",
+      "tests": 12,
+      "exit_code": 0,
+      "result": "OK"
+    }
+  ]
+}

@@ -2,7 +2,9 @@
 
 23 October 2026. This change follows the deposit-goal heuristic checkpoint
 `d72247a`. It changes the canonical `src/main.jl` prediction functions and
-adds `tests/prediction_timing.jl`. It is a separate, uncommitted correction.
+adds `tests/prediction_timing.jl`. It was committed separately as
+`2622435`. The paired cluster L1 heuristic results are recorded in
+[cluster_validation_2026-10-23.md](cluster_validation_2026-10-23.md).
 
 ## Defect and correction
 
@@ -31,6 +33,56 @@ Higher-level agents still use predictions of others when choosing.
 Correcting the information rule does not eliminate the intended
 level-k mismatch: actual L1 opponents may act differently from an L0
 model of those opponents.
+
+## Model-level interpretation
+
+The model names below follow the actual functions and named model table.
+The historical top-of-file `LEVEL` prose is inconsistent with that
+mapping and should not be used to infer an extra level of reasoning.
+
+| Focal model | Configuration | Its model of each predecessor |
+|---|---|---|
+| L0 | `LEVEL=0 DEPTH=0` | No predicted actions; original positions are walls |
+| L1 heuristic | `LEVEL=0 DEPTH=1` | L0 |
+| L2 heuristic | `LEVEL=1 DEPTH=1` | L1 heuristic, which models its predecessors as L0 |
+| L3 heuristic | `LEVEL=2 DEPTH=1` | L2 heuristic, then L1, then L0 |
+
+Every nonzero focal level represents all predecessors, not only the last
+one or two people. Level limits nesting of reasoning, not the number of
+people represented or a literal distance in the queue.
+
+For focal agent 3 at L1, the modeled agents 1 and 2 both choose as L0
+from the common initial snapshot. Their intentions are resolved in
+priority order, and focal 3 then uses those predicted positions. Agent
+3 still makes predictions; it has not been reduced to L0. Previously,
+modeled agent 2 was handed the outer model's already-updated positions.
+
+At focal L2, agent 3 models agent 2 as L1. That modeled agent 2 privately
+predicts agent 1 as L0. With unique deterministic choices, this can
+reproduce the old L1 forecast for this early focal position. It does not
+establish equivalence for later focal agents or under random ties.
+
+At focal agent 4, L2 models agent 3 as L1, so that modeled agent 3 models
+agent 2 as L0. The longer chain
+`4(L3) -> 3(L2) -> 2(L1) -> 1(L0)` requires focal L3. Agent 4 is therefore
+already a possible divergence between corrected L2 and the old L1
+sequential forecast. Agent 5 introduces no new exception: an L2 agent 5
+still models all four predecessors as L1, each with its own L0 forecasts.
+
+Low temperature suppresses sampling of strictly worse actions. It does
+not eliminate differences between L0 and L1 planning views, or random
+choice among exactly tied actions. Separate private forecasts sample
+their own actions; they are not handed the focal agent's forecast draws
+or the later real execution's random choices.
+
+For rollout, nesting and future time remain separate: `LEVEL` controls
+the modeled policies, while `DEPTH` controls simulated rounds
+(`DEPTH=2` evaluates one full round, `DEPTH=3` two). First-round later
+agents do not observe the candidate action being tested. The candidate
+still affects physical execution and the next round's snapshot. Later
+rounds continue with the configured modeled policy, including the focal
+agent's continuation; they do not rerun the full rollout chooser at
+every simulated decision. The final rollout argmax is unchanged.
 
 ## Scope
 
@@ -99,6 +151,11 @@ startup and compiled modules disabled. Session receipts and the frozen
 driver are in the task's `work/prediction_fix/outputs` and `baseline`
 directories.
 
-The cluster heuristic comparison remains on `d72247a`. Do not update that
-checkout while its queued jobs still depend on it. No prediction-fix
-cluster runs or new commits are part of this correction.
+The cluster route-only checkout was kept on `d72247a` while its queued
+L0 controls depended on it. The separate before/after prediction
+worktrees were pinned to `d72247a` and `2622435`. Four L1 heuristic pairs
+produced complete results, all agents deposited, and three completion
+vectors changed. This is an initial sanity check, not evidence of better
+universalization scores or human fit. The separate installed native
+rollout smoke check passed 29 of 29 checks. No production rollout panel
+was rerun as part of the L1 heuristic comparison.

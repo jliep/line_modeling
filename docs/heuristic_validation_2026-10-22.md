@@ -1,6 +1,8 @@
 # Deposit-goal heuristic correction
 
-22 October 2026. Prepared for the `model-validation` worktree after checkpoint `504d9c0`. No commit or production simulation is part of this change.
+22 October 2026. Prepared for the `model-validation` worktree after checkpoint `504d9c0` and subsequently committed as `d72247a`.
+
+Update, 23 October: the reviewed cluster L0 controls are recorded in [cluster_validation_2026-10-23.md](cluster_validation_2026-10-23.md). They include identical decision/deposit events on `maybe_6`, run 1, computed 10.47 times faster, and changed behavior on the named-finish map `yes_line_7`. No parking controller has been added.
 
 ## Change and scope
 

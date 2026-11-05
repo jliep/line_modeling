@@ -1,0 +1,238 @@
+{
+  "schema_version": "comparison_ordinal_v2",
+  "created_utc": "2026-11-05T09:45:48.194260+00:00",
+  "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+  "snapshot_manifest_sha256": "62c73aefd9531fb26f44cb93a11399facfdd77857524d725001fb4bd22d0d358",
+  "tables": {
+    "model_scores_horizon1000.csv": {
+      "policy": "horizon1000",
+      "sha256": "ae23b49eff4b4b42186255c544b20422d408303bd2fa58b0033bfe7b822fed4a",
+      "ready_models": [
+        "L0",
+        "H1_b7",
+        "H1_b1_nearest",
+        "H1_b1_queue",
+        "H2_b7",
+        "H7_b7",
+        "R1_b7",
+        "R2_b7",
+        "old_L0_n50",
+        "old_L1h_n50",
+        "old_realL1_fixed_n50",
+        "legacy_fullinfo_original",
+        "joe_2023",
+        "L0_T02",
+        "H1_b1_nearest_T02",
+        "H1_b7_T02",
+        "H2_b7_T02",
+        "H7_b7_T02"
+      ]
+    },
+    "model_scores_map_scaled4.csv": {
+      "policy": "map_scaled4",
+      "sha256": "c058fed847a7607d1ae5d145efc1a22e8e656a9ef9a92edbee17eec49a273d00",
+      "ready_models": [
+        "L0",
+        "H1_b7",
+        "H1_b1_nearest",
+        "H1_b1_queue",
+        "H2_b7",
+        "H7_b7",
+        "R1_b7",
+        "R2_b7",
+        "old_L0_n50",
+        "old_L1h_n50",
+        "old_realL1_fixed_n50",
+        "legacy_fullinfo_original",
+        "joe_2023",
+        "L0_T02",
+        "H1_b1_nearest_T02",
+        "H1_b7_T02",
+        "H2_b7_T02",
+        "H7_b7_T02"
+      ]
+    }
+  },
+  "model_provenance": {
+    "L0": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "reference_comparison_prefix": 20
+    },
+    "H1_b7": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "reference_comparison_prefix": 20
+    },
+    "H1_b1_nearest": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "reference_comparison_prefix": 20
+    },
+    "H1_b1_queue": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "reference_comparison_prefix": 20
+    },
+    "H2_b7": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "reference_comparison_prefix": 20
+    },
+    "H7_b7": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "reference_comparison_prefix": 20
+    },
+    "R1_b7": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 4,
+      "maps": 28,
+      "n_runs": 112,
+      "reference_comparison_prefix": 4
+    },
+    "R2_b7": {
+      "family": "campaign_park",
+      "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 4,
+      "maps": 28,
+      "n_runs": 112,
+      "reference_comparison_prefix": 4
+    },
+    "old_L0_n50": {
+      "family": "historical_ghost",
+      "source_commit": null,
+      "dataset_path": "data/simulations/L0_ghost_flat/raw",
+      "runs_per_map": 20,
+      "note": "Only the first canonical prefix is used; model label preserves the original pool identity.",
+      "maps": 28,
+      "n_runs": 560,
+      "original_pool_runs_per_map": 50
+    },
+    "old_L1h_n50": {
+      "family": "historical_ghost",
+      "source_commit": null,
+      "dataset_path": "data/simulations/L1h_ghost_flat/raw",
+      "runs_per_map": 20,
+      "note": "Only the first canonical prefix is used; model label preserves the original pool identity.",
+      "maps": 28,
+      "n_runs": 560,
+      "original_pool_runs_per_map": 50
+    },
+    "old_realL1_fixed_n50": {
+      "family": "historical_ghost",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560,
+      "original_pool_runs_per_map": 50,
+      "note": "Only the first canonical prefix is used; model label preserves the original pool identity."
+    },
+    "legacy_fullinfo_original": {
+      "family": "historical_ghost",
+      "source_commit": null,
+      "dataset_path": "data/simulations/joe_1_02-06/raw",
+      "runs_per_map": 5,
+      "note": "Only the first canonical prefix is used; model label preserves the original pool identity.",
+      "maps": 28,
+      "n_runs": 140,
+      "original_pool_runs_per_map": 5
+    },
+    "joe_2023": {
+      "family": "published_reference",
+      "fixed_score": true,
+      "runs_per_map": null,
+      "source_file": "/Users/lie-panis/Library/CloudStorage/Dropbox/1. Research projects/2. Ongoing/Cutting the line/1. Code - worktrees/logan-line-cutting/data/per-stimulus-measures.csv",
+      "score_column": "univ.agg.welfare",
+      "note": "Original published predictor, not a full-information simulation estimate. No run uncertainty available."
+    },
+    "L0_T02": {
+      "family": "campaign_park_temperature",
+      "temperature": 0.2,
+      "source_bundle_id": "c4c2573bd6036c3534ba4c1aadcea2067001a82e49345f9f1977c02ba99bbbe4",
+      "parent_source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560
+    },
+    "H1_b1_nearest_T02": {
+      "family": "campaign_park_temperature",
+      "temperature": 0.2,
+      "source_bundle_id": "c4c2573bd6036c3534ba4c1aadcea2067001a82e49345f9f1977c02ba99bbbe4",
+      "parent_source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560
+    },
+    "H1_b7_T02": {
+      "family": "campaign_park_temperature",
+      "temperature": 0.2,
+      "source_bundle_id": "c4c2573bd6036c3534ba4c1aadcea2067001a82e49345f9f1977c02ba99bbbe4",
+      "parent_source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560
+    },
+    "H2_b7_T02": {
+      "family": "campaign_park_temperature",
+      "temperature": 0.2,
+      "source_bundle_id": "c4c2573bd6036c3534ba4c1aadcea2067001a82e49345f9f1977c02ba99bbbe4",
+      "parent_source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560
+    },
+    "H7_b7_T02": {
+      "family": "campaign_park_temperature",
+      "temperature": 0.2,
+      "source_bundle_id": "c4c2573bd6036c3534ba4c1aadcea2067001a82e49345f9f1977c02ba99bbbe4",
+      "parent_source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+      "runs_per_map": 20,
+      "maps": 28,
+      "n_runs": 560
+    }
+  },
+  "runs_per_map_by_model": {
+    "L0": 20,
+    "H1_b7": 20,
+    "H1_b1_nearest": 20,
+    "H1_b1_queue": 20,
+    "H2_b7": 20,
+    "H7_b7": 20,
+    "R1_b7": 4,
+    "R2_b7": 4,
+    "old_L0_n50": 20,
+    "old_L1h_n50": 20,
+    "old_realL1_fixed_n50": 20,
+    "legacy_fullinfo_original": 5,
+    "joe_2023": null,
+    "L0_T02": 20,
+    "H1_b1_nearest_T02": 20,
+    "H1_b7_T02": 20,
+    "H2_b7_T02": 20,
+    "H7_b7_T02": 20
+  },
+  "n_maps": 28,
+  "n_stimuli": 39,
+  "n_trials": 25116,
+  "n_participants": 1932,
+  "n_countries": 20
+}

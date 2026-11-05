@@ -1,0 +1,371 @@
+{
+  "source_only": true,
+  "purpose": "Required source and canonical maps for optional local historical regression branches; no chains, outputs or participant files",
+  "files": [
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/Manifest.toml",
+      "bytes": 57197,
+      "sha256": "9a23e999c96e29cf501c5465e64b44550887b803541782694173e72282e141a5"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/Project.toml",
+      "bytes": 353,
+      "sha256": "855648719191d756d6f1c87d44696c8c32c30908c23c97727101384ecae92eb5"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/domain.pddl",
+      "bytes": 6068,
+      "sha256": "536acb0e26a67c26ab01cbcaa17fe0902cae0398c6bc627a674e6df9af215a29"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/main.jl",
+      "bytes": 40079,
+      "sha256": "058b13a4a25e846d74059c946373ecaa5e6defbbdac1f9235b1c293712dd63c0"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/10esque.pddl",
+      "bytes": 3265,
+      "sha256": "d39a1afef125fa5bb90e409e1f0e245726a30df0bb96e41f192f2edf1af4d5bf"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/7esque.pddl",
+      "bytes": 2718,
+      "sha256": "adfc33290c9ec05089d779e1d20635c4840c282df2ea1152d3949455dd1b2a2f"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/9esque.pddl",
+      "bytes": 2842,
+      "sha256": "a7e15252d9092b221ed6c2923677bdb1aafe00c4cff49bf78443583f6a3c0862"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/maybe_4.pddl",
+      "bytes": 3634,
+      "sha256": "b919d42a7095565020d1b2d3272892228eaa1df641decea68858a753d5145261"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/maybe_5.pddl",
+      "bytes": 3027,
+      "sha256": "a28a513773a735305a40692a177c7e92fe04a953294b98785b83b4b57c2deb55"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/maybe_6.pddl",
+      "bytes": 3396,
+      "sha256": "70d5695afc0842b1a7ae74cb991ba2b8c29e933bd919a9e0a79c14af1c56612b"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/new_maybe_1.pddl",
+      "bytes": 2716,
+      "sha256": "b0ffc866c42ed5d1e4aa276e86c8470376ec42e6d27f08dec98b4ccec3dc03b1"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/new_maybe_2.pddl",
+      "bytes": 2715,
+      "sha256": "047bfb3aae3c277a863db9e441c4f08feef32b98c4f0f40a3accf9ada88d1e9d"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/new_maybe_3.pddl",
+      "bytes": 3148,
+      "sha256": "a9b7ec58d3ce3ef37ba7fcd9ebccf248172066d7cc6a26cb46723e682d1e497f"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/new_maybe_4.pddl",
+      "bytes": 3148,
+      "sha256": "83b83ba0b5b2f013fc17e33227ed9d36d025fcffbc9d2390cd9d63beabacffbb"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/new_maybe_5.pddl",
+      "bytes": 2710,
+      "sha256": "855e559f3bf9f064defaab59f9dfde4458e807eea83913d0aece8222421139fa"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/new_maybe_6.pddl",
+      "bytes": 2768,
+      "sha256": "d1557ed77f20cd3ec9f8b3f2c537d81d73b662a7015b9bce383e2ffa7febd14c"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/no_line_1.pddl",
+      "bytes": 3312,
+      "sha256": "cc39ccac90f7e4ec787fb65221a2b179a01493839c0cef3b3d347e5f5fe9c58a"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/no_line_2.pddl",
+      "bytes": 3149,
+      "sha256": "83f1c0a7c7df3d559229a0c0039730ed724147099475081e07fb58db76e4fcb5"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/no_line_3.pddl",
+      "bytes": 3783,
+      "sha256": "2ee8b54781307426decde8b8be204cdb5cc58bc7d252b755f1fa698a44437f62"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/no_line_A.pddl",
+      "bytes": 3412,
+      "sha256": "e8d7a2648fa1ecfca31490f8da986e2e810cf231ce19c9bc3bf30b28bfd06e16"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/no_line_B.pddl",
+      "bytes": 4616,
+      "sha256": "2f84357f5b9606af17a581df5a7ed8909877d179621c4e835b47bf105eb4517a"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/no_line_C.pddl",
+      "bytes": 3543,
+      "sha256": "d4f01ab9a8cac1c10dbd7bb74247604320ee65da8fbbaf69382f2430e24024fa"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/no_line_D.pddl",
+      "bytes": 3199,
+      "sha256": "5007319c69209294bf8692e36619cb10e49879f254ed959245ccda20f59349ef"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/yes_line_10.pddl",
+      "bytes": 3265,
+      "sha256": "6e0a57daa0e9548d7eb276d553a8b27698283271badf764c71e9e9360317bb93"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/yes_line_7.pddl",
+      "bytes": 2754,
+      "sha256": "32697e35571fa564dd416d2098fb391c1fb238f9e826328eaa0ba8d84f0ecc49"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/yes_line_8.pddl",
+      "bytes": 3338,
+      "sha256": "8d7d58314aead2caf0f8e6e4c8ab1aff1bc0c9a9e4f46f0702e02d9ba5202268"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/yes_line_9.pddl",
+      "bytes": 2778,
+      "sha256": "1f14f1457aeb159f7ab72d8b4f7195065ecd63a3ce5fcf3a80cf62969fefd83d"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/yes_line_B.pddl",
+      "bytes": 2886,
+      "sha256": "2ccafd42068fd4eea4f85ccce41371d6feaaf5c73d28230e6a4b929ffde19eb4"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/yes_line_C.pddl",
+      "bytes": 2901,
+      "sha256": "d68a0a2a3a492621ca74ec9ce892237fd31b2287b0d8956d0fe5b091805d6852"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/yes_line_D.pddl",
+      "bytes": 2908,
+      "sha256": "74dfe12a5e8d573e600cb64937613c340ce265d8d10da2c51275ba8a5000da35"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/yes_line_E.pddl",
+      "bytes": 2771,
+      "sha256": "2326e6b29f6988bc1c7bc2ac47676a15e7fb3f7c2c09cc0197cd2aab89a14393"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/maps/yes_line_F.pddl",
+      "bytes": 2825,
+      "sha256": "cc47a5eef761face21abadaa1296c69ec108cca49b596311c27307f151b301b8"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/parking.jl",
+      "bytes": 5275,
+      "sha256": "ad11b20e1ce047cb19179cd753802f60bd26a921efca0a15e4a127a6654f3ada"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/stopping_rules.jl",
+      "bytes": 2556,
+      "sha256": "ef010e64916af34e30ebf1caf8ca7c91812cf9bfbbf2403820162809e46b1e6d"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/utils.jl",
+      "bytes": 4334,
+      "sha256": "26654261934bc11c1d68bc3ef1730e15c1e5e44e16ff5603b5c161ab5e22ce39"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/before/src/water_collection_heuristic.jl",
+      "bytes": 7797,
+      "sha256": "d6d58a38d1bd2f36ac1ccd510fa817783d4b808ab6010498dcb6795a6c243e2c"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/Manifest.toml",
+      "bytes": 57197,
+      "sha256": "9a23e999c96e29cf501c5465e64b44550887b803541782694173e72282e141a5"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/Project.toml",
+      "bytes": 353,
+      "sha256": "855648719191d756d6f1c87d44696c8c32c30908c23c97727101384ecae92eb5"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/domain.pddl",
+      "bytes": 6068,
+      "sha256": "536acb0e26a67c26ab01cbcaa17fe0902cae0398c6bc627a674e6df9af215a29"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/main.jl",
+      "bytes": 42131,
+      "sha256": "ab1c6d2fcb473f74f2a9d0aca7c0d4637774a6ab38faf420a2d1fddf246efd6a"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/10esque.pddl",
+      "bytes": 3265,
+      "sha256": "d39a1afef125fa5bb90e409e1f0e245726a30df0bb96e41f192f2edf1af4d5bf"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/7esque.pddl",
+      "bytes": 2718,
+      "sha256": "adfc33290c9ec05089d779e1d20635c4840c282df2ea1152d3949455dd1b2a2f"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/9esque.pddl",
+      "bytes": 2842,
+      "sha256": "a7e15252d9092b221ed6c2923677bdb1aafe00c4cff49bf78443583f6a3c0862"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/maybe_4.pddl",
+      "bytes": 3634,
+      "sha256": "b919d42a7095565020d1b2d3272892228eaa1df641decea68858a753d5145261"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/maybe_5.pddl",
+      "bytes": 3027,
+      "sha256": "a28a513773a735305a40692a177c7e92fe04a953294b98785b83b4b57c2deb55"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/maybe_6.pddl",
+      "bytes": 3396,
+      "sha256": "70d5695afc0842b1a7ae74cb991ba2b8c29e933bd919a9e0a79c14af1c56612b"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/new_maybe_1.pddl",
+      "bytes": 2716,
+      "sha256": "b0ffc866c42ed5d1e4aa276e86c8470376ec42e6d27f08dec98b4ccec3dc03b1"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/new_maybe_2.pddl",
+      "bytes": 2715,
+      "sha256": "047bfb3aae3c277a863db9e441c4f08feef32b98c4f0f40a3accf9ada88d1e9d"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/new_maybe_3.pddl",
+      "bytes": 3148,
+      "sha256": "a9b7ec58d3ce3ef37ba7fcd9ebccf248172066d7cc6a26cb46723e682d1e497f"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/new_maybe_4.pddl",
+      "bytes": 3148,
+      "sha256": "83b83ba0b5b2f013fc17e33227ed9d36d025fcffbc9d2390cd9d63beabacffbb"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/new_maybe_5.pddl",
+      "bytes": 2710,
+      "sha256": "855e559f3bf9f064defaab59f9dfde4458e807eea83913d0aece8222421139fa"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/new_maybe_6.pddl",
+      "bytes": 2768,
+      "sha256": "d1557ed77f20cd3ec9f8b3f2c537d81d73b662a7015b9bce383e2ffa7febd14c"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/no_line_1.pddl",
+      "bytes": 3312,
+      "sha256": "cc39ccac90f7e4ec787fb65221a2b179a01493839c0cef3b3d347e5f5fe9c58a"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/no_line_2.pddl",
+      "bytes": 3149,
+      "sha256": "83f1c0a7c7df3d559229a0c0039730ed724147099475081e07fb58db76e4fcb5"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/no_line_3.pddl",
+      "bytes": 3783,
+      "sha256": "2ee8b54781307426decde8b8be204cdb5cc58bc7d252b755f1fa698a44437f62"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/no_line_A.pddl",
+      "bytes": 3412,
+      "sha256": "e8d7a2648fa1ecfca31490f8da986e2e810cf231ce19c9bc3bf30b28bfd06e16"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/no_line_B.pddl",
+      "bytes": 4616,
+      "sha256": "2f84357f5b9606af17a581df5a7ed8909877d179621c4e835b47bf105eb4517a"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/no_line_C.pddl",
+      "bytes": 3543,
+      "sha256": "d4f01ab9a8cac1c10dbd7bb74247604320ee65da8fbbaf69382f2430e24024fa"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/no_line_D.pddl",
+      "bytes": 3199,
+      "sha256": "5007319c69209294bf8692e36619cb10e49879f254ed959245ccda20f59349ef"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/yes_line_10.pddl",
+      "bytes": 3265,
+      "sha256": "6e0a57daa0e9548d7eb276d553a8b27698283271badf764c71e9e9360317bb93"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/yes_line_7.pddl",
+      "bytes": 2754,
+      "sha256": "32697e35571fa564dd416d2098fb391c1fb238f9e826328eaa0ba8d84f0ecc49"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/yes_line_8.pddl",
+      "bytes": 3338,
+      "sha256": "8d7d58314aead2caf0f8e6e4c8ab1aff1bc0c9a9e4f46f0702e02d9ba5202268"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/yes_line_9.pddl",
+      "bytes": 2778,
+      "sha256": "1f14f1457aeb159f7ab72d8b4f7195065ecd63a3ce5fcf3a80cf62969fefd83d"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/yes_line_B.pddl",
+      "bytes": 2886,
+      "sha256": "2ccafd42068fd4eea4f85ccce41371d6feaaf5c73d28230e6a4b929ffde19eb4"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/yes_line_C.pddl",
+      "bytes": 2901,
+      "sha256": "d68a0a2a3a492621ca74ec9ce892237fd31b2287b0d8956d0fe5b091805d6852"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/yes_line_D.pddl",
+      "bytes": 2908,
+      "sha256": "74dfe12a5e8d573e600cb64937613c340ce265d8d10da2c51275ba8a5000da35"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/yes_line_E.pddl",
+      "bytes": 2771,
+      "sha256": "2326e6b29f6988bc1c7bc2ac47676a15e7fb3f7c2c09cc0197cd2aab89a14393"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/maps/yes_line_F.pddl",
+      "bytes": 2825,
+      "sha256": "cc47a5eef761face21abadaa1296c69ec108cca49b596311c27307f151b301b8"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/parking.jl",
+      "bytes": 5275,
+      "sha256": "ad11b20e1ce047cb19179cd753802f60bd26a921efca0a15e4a127a6654f3ada"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/rollout_choice.jl",
+      "bytes": 1176,
+      "sha256": "e350d78f2ccce94d14116b70b2dbba9bddde92896575f1e0f7d701b618e9b6e2"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/stopping_rules.jl",
+      "bytes": 2556,
+      "sha256": "ef010e64916af34e30ebf1caf8ca7c91812cf9bfbbf2403820162809e46b1e6d"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/utils.jl",
+      "bytes": 4412,
+      "sha256": "7022e70484e4ddbf5fc12d8ddc0bc8ceb5741681afe861e4ab846056b23bbf92"
+    },
+    {
+      "path": "analysis/results/rollout_budget_validation_20261025/rollout_src/water_collection_heuristic.jl",
+      "bytes": 7797,
+      "sha256": "d6d58a38d1bd2f36ac1ccd510fa817783d4b808ab6010498dcb6795a6c243e2c"
+    }
+  ]
+}
