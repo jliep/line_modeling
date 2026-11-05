@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-11-03T15:03:16.503282+00:00",
+  "remote": "julien10@orcd-login.mit.edu",
+  "profiles": [
+    {
+      "profile": "main-t02",
+      "bundle_id": "c4c2573bd6036c3534ba4c1aadcea2067001a82e49345f9f1977c02ba99bbbe4",
+      "remote_folder": "line-cutting-temperature-20261103/main-t02/bundle_c4c2573bd603",
+      "expected": 2800,
+      "temperature": 0.2,
+      "status": "CONTROLLER_START_REQUESTED"
+    },
+    {
+      "profile": "t01-jams",
+      "bundle_id": "8eb72fa37087a0276183da6569ce68bbdbb905ba659a981d4ea9c8454ec004dd",
+      "remote_folder": "line-cutting-temperature-20261103/t01-jams/bundle_8eb72fa37087",
+      "expected": 9,
+      "temperature": 0.1,
+      "status": "CONTROLLER_START_REQUESTED"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "source_commit": "2622435",
+  "runs_per_map": 10,
+  "files": {
+    "heuristic_sweep_feeder_20261023.py": "afbe7bea1f6daa57e88c734b07ec8f3c284c30105dd8ea010cf60acb85594fa8",
+    "submit_heuristic_sweep_20261023.sh": "d554c82daab2cc15f9aebfacc9ffab43e0982ae8d523009f245876d13ae6dec1",
+    "check_heuristic_sweep_20261023.py": "d55a7b26b3fe2f579edb27662102c990ca99b5a958ddd498dc7084f18dc50cba",
+    "run_heuristic_sweep_20261024.sbatch": "3ecd0cc1815a497af02dc4b1ddc99c78a53e1e808349d3e9558e2400e30d9585",
+    "upgrade_to_10_20261024.py": "bbab36a688656ff4c6b9b995ef82776f780a96437f4678922522e9dfa8a837ed"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "payload": "/tmp/lines-temperature-smoke-2izp5ax3/bundle",
+  "bundle_id": "27a482934d64496e94c50a9e3d83d8ba1ff1d3bf2169942766ebaf397254be54",
+  "expected": 216,
+  "reused": 72,
+  "new": 144,
+  "tests_passed": 12,
+  "launch_status": "NOT_SUBMITTED_MIT_INTERACTIVE_AUTHENTICATION_REQUIRED",
+  "native_worker_smoke": [
+    {
+      "condition": "L0_T0p2",
+      "temperature": 0.2,
+      "map": "no_line_1",
+      "run": 1,
+      "seed": 11235,
+      "termination": "all_deposited",
+      "rounds": 43,
+      "deposits": [
+        23,
+        28,
+        31,
+        38,
+        29,
+        23,
+        36,
+        43
+      ],
+      "runtime_seconds": 19.9115975
+    },
+    {
+      "condition": "H1_T0p5",
+      "temperature": 0.5,
+      "map": "no_line_1",
+      "run": 1,
+      "seed": 11235,
+      "termination": "all_deposited",
+      "rounds": 44,
+      "deposits": [
+        30,
+        23,
+        22,
+        34,
+        33,
+        30,
+        33,
+        44
+      ],
+      "runtime_seconds": 27.744846333
+    },
+    {
+      "condition": "R1_T0p2",
+      "temperature": 0.2,
+      "map": "no_line_1",
+      "run": 1,
+      "seed": 11235,
+      "termination": "all_deposited",
+      "rounds": 49,
+      "deposits": [
+        19,
+        31,
+        22,
+        37,
+        46,
+        31,
+        32,
+        49
+      ],
+      "runtime_seconds": 47.767214875
+    }
+  ],
+  "simulation_source_and_maps_changed": false,
+  "commits_made": false,
+  "remote_folder": "line-cutting-temperature-20261102/bundle_27a482934d64",
+  "authentication_attempt": "BatchMode SSH rejected publickey/keyboard-interactive; no remote upload or submission occurred",
+  "max_simultaneous_pilot_tasks": 2
+}

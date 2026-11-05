@@ -1,0 +1,27 @@
+{
+  "source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6",
+  "active_ids": [
+    "L0",
+    "H1_b7",
+    "H2_b7",
+    "H7_b7",
+    "H1_b1_nearest",
+    "H1_b1_queue"
+  ],
+  "phases": [
+    5,
+    10,
+    20
+  ],
+  "focus_expected": 3360,
+  "tests_passed": 17,
+  "remote_applied": false,
+  "sha256": {
+    "focus_feeder.py": "3123364fa57f024bf864f0ef1bd8a9e15c511e82bd8cf7b00957cf550502be99",
+    "apply_focus.py": "6a099b0be57de35af3210f03f06c0d4de6247e7aea49f970a29da53b4cbf2f21",
+    "refocus_campaign.py": "f057d91bd6c412af4a5fff2806aec3ee227c8a062f7031190c4928a1c83cf31f",
+    "test_focus_feeder.py": "d8c72cf71e5421451d94fba5e39d57f22bd852069886fed6cc75b1e081134db9",
+    "test_apply_focus.py": "ffe69b2a05cf8427baf87c1943b949c7977cbf76abc20907bb5074b6dfd4e3c3",
+    "FOCUS_README.txt": "c3d62b702cf138b2e5a0f015bb863b47728db7f4fc6a4fa76ee8557c2a9e2f4f"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "status": "READY_NOT_LAUNCHED",
+  "profiles": [
+    {
+      "profile": "main-t02",
+      "bundle_id": "c4c2573bd6036c3534ba4c1aadcea2067001a82e49345f9f1977c02ba99bbbe4",
+      "expected_simulations": 2800,
+      "temperature": 0.2,
+      "parent_source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6"
+    },
+    {
+      "profile": "t01-jams",
+      "bundle_id": "8eb72fa37087a0276183da6569ce68bbdbb905ba659a981d4ea9c8454ec004dd",
+      "expected_simulations": 9,
+      "temperature": 0.1,
+      "parent_source_bundle_id": "b6c464e189ad87fc5a3245882607358bca397f34e66a8c757ff0bd2f7cb68fe6"
+    }
+  ],
+  "tests_passed": 12,
+  "files_sha256": {
+    "README.txt": "38d7a03ebf80be4e9aede4852ef5f63203dfd9c413c6be28bec2d32dadbc083f",
+    "build_bundle.py": "1275e321687ea24ba25df28c6ba409a4a66a687925773beabc253ffc4382292d",
+    "sync_results.py": "a6a00b83d9ab373a42e54455896ce58468d29a3f9ca77c2b69c851271f629af3",
+    "template/campaign.py": "d2da17447d85c37e8cf2160ab9e9ac06b68d87aa44d4c3a9925d7b5940a513e9",
+    "test_kit.py": "7fd77646ba1cbb78adf94fce9c9234f421179254267a88db4c55859c044222d0",
+    "upload_and_start.py": "2609065a410016c6f5d8b432b1aa933b067ab57d2eb76c128ceab5cc0f4d9f2b"
+  }
+}

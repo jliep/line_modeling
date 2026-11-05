@@ -1,0 +1,11 @@
+{
+  "tests_passed": 53,
+  "test_log_sha256": "a09827710e68f114bc823383db3e83cdee0c0373c5a14d72276b07a989452ea2",
+  "checker_synthetic_output": "Complete CSVs include simulations in which agents failed to deposit.\nTarget: 10 runs per map; all 8 models = 2240 CSVs. First5 finish everywhere before extras launch.\nModel  CSVs       First5   Extra5   Runs with unfinished agents  CSV runtime range\nL0       2/280     1/140    1/140          2                     10.0\u201310.0s\nL1h      0/280     0/140    0/140          0                     \u2014\nL2h      0/280     0/140    0/140          0                     \u2014\nL3h      0/280     0/140    0/140          0                     \u2014\nL4h      0/280     0/140    0/140          0                     \u2014\nL5h      0/280     0/140    0/140          0                     \u2014\nL6h      0/280     0/140    0/140          0                     \u2014\nL7h      0/280     0/140    0/140          0                     \u2014\n",
+  "source_commit": "2622435",
+  "target_runs_per_map": 10,
+  "cluster_actions_executed": false,
+  "simulation_source_changes": false,
+  "git_operations_executed": false,
+  "kit_manifest_sha256": "dafbb7fc81e1ff9e9cbbd0c2644eea27c8fa92b2670db3ee4d03954b2b3ee688"
+}
