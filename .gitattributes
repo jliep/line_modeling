@@ -1,0 +1,3 @@
+
+# Preserve exact bytes used by checkpoint checksums
+docs/checkpoint_20261105/*.csv -text
