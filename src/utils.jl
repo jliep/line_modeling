@@ -2,6 +2,7 @@
 
 using InteractiveUtils
 using Pkg
+using SHA
 
 # Read integer from ENV
 function env_int(key::AbstractString, default::Int)
@@ -101,6 +102,32 @@ function write_snapshot!(outdir::AbstractString, src_dir::AbstractString)
         println(io, "PLAY_ORDER = ", PLAY_ORDER)
         println(io, "RUN_OFFSET = ", RUN_OFFSET)
         println(io, "TRAJECTORY_LEVEL = ", TRAJECTORY_LEVEL)
+        println(io, "FINISH_BEHAVIOR = ", FINISH_BEHAVIOR)
+        println(io, "ZAP = ", ZAP)
+        println(io, "STUCK_PATIENCE = ", STUCK_PATIENCE)
+        println(io, "FALLBACK_PENALTY = ", FALLBACK_PENALTY)
+        println(io, "EVAL_STEPCOST = ", EVAL_STEPCOST)
+        println(io, "TIEBREAK = ", TIEBREAK)
+        println(io, "ROLLOUT_CHOICE = ", ROLLOUT_CHOICE)
+        println(io, "PREDICTION_BUDGET = ", PREDICTION_BUDGET)
+        println(io, "PREDICTION_SELECTION = ", PREDICTION_SELECTION)
+    end
+
+    # Preserve the actual uncommitted implementation, not only Git HEAD.
+    # Include every selected map so a later checkout cannot change a rerun.
+    source_files = ["main.jl", "parking.jl", "stopping_rules.jl", "rollout_choice.jl", "prediction_budget.jl",
+                    "water_collection_heuristic.jl", "utils.jl", "domain.pddl",
+                    "Project.toml", "Manifest.toml"]
+    append!(source_files, [joinpath("maps", map) for map in MAP_FILES])
+    open(joinpath(outdir, "source_sha256.tsv"), "w") do io
+        println(io, "sha256\tfile")
+        for name in source_files
+            source = joinpath(src_dir, name)
+            target = joinpath(outdir, "source", name)
+            mkpath(dirname(target))
+            cp(source, target; force=true)
+            println(io, bytes2hex(SHA.sha256(read(source))), '\t', name)
+        end
     end
 end
 

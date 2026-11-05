@@ -2,15 +2,14 @@
 # main.jl — CANONICAL simulation script (July 2026 consolidation)
 #
 # Replaces: main_last.jl / main_last_debug.jl (May 6) and all earlier
-# main{2..10}*.jl variants. Single script, two model knobs.
+# main{2..10}*.jl variants. Single script with explicit reasoning and prediction-budget knobs.
 #
 # Changes vs. the May 2026 runs (main_last*):
 #   1. FIXED play order (agent1, agent2, ..., agent8). Previously
 #      randomized per run (randperm). Set ORDER env to override.
-#   2. Agents are REMOVED from the world once they fill (has-filled):
-#      they no longer block anyone's movement, planning views, or
-#      forward simulations. Previously they sat at their final position
-#      as permanent obstacles (ghost agents).
+#   2. Post-deposit behavior is now explicit: FINISH_BEHAVIOR=park
+#      sends agents to assigned targets and leaves them present/still.
+#      ghost and zap retain the historical wandering/removal variants.
 #   3. RUN_OFFSET env for split cluster runs (compatible with
 #      merge_split_runs).
 #   4. Dropped for good: INFO/INFO_PROB interpolation knob, random
@@ -33,7 +32,14 @@
 #       order, project to walls, Boltzmann policy
 #   >=2 = get candidate actions from the depth-1 view; for each,
 #         simulate (DEPTH-1) full rounds of play (all agents acting
-#         at LEVEL), pick the action with the best outcome
+#         at LEVEL), Boltzmann choice over evaluated actions
+#
+# PREDICTION_BUDGET (0..7, default 7): directly forecast at most this many
+# earlier movers. PREDICTION_SELECTION=nearest (default) uses round-start
+# Manhattan distance; queue uses immediately preceding entries of ORDER.
+# Each nested agent has the same limit and selection rule. This is a per-node limit,
+# not a cap on the whole reasoning tree. DEPTH=1 with budget 0 is L0.
+# Forward rollout still simulates all physical actors when DEPTH>=2.
 #
 # Named models:
 #   LEVEL=0 DEPTH=0 → L0 (blind baseline)
@@ -54,6 +60,10 @@ using CSV
 
 include(joinpath(@__DIR__, "water_collection_heuristic.jl"))
 include(joinpath(@__DIR__, "utils.jl"))
+include(joinpath(@__DIR__, "parking.jl"))
+include(joinpath(@__DIR__, "stopping_rules.jl"))
+include(joinpath(@__DIR__, "rollout_choice.jl"))
+include(joinpath(@__DIR__, "prediction_budget.jl"))
 
 PDDL.Arrays.@register()
 
@@ -72,6 +82,9 @@ const TIME_MAX    = 1000
 const TEMPERATURE = parse(Float64, get(ENV, "TEMPERATURE", "0.0001"))
 const DEPTH       = env_int("DEPTH", 0)  # forward simulation rounds
 const LEVEL       = env_int("LEVEL", 0)  # nested reasoning depth
+const PREDICTION_BUDGET = validate_prediction_budget(
+    parse(Int, strip(get(ENV, "PREDICTION_BUDGET", string(N_AGENTS - 1)))), N_AGENTS)
+const PREDICTION_SELECTION = normalize_prediction_selection(get(ENV, "PREDICTION_SELECTION", "nearest"))
 
 # Play order: FIXED identity by default (agent1 plays first, then
 # agent2, ...). Override with e.g. ORDER="8,7,6,5,4,3,2,1".
@@ -89,19 +102,34 @@ end
 
 const RUN_LABEL = get(ENV, "RUN_LABEL", "user_run")
 
-# --- Diagnostic knobs (defaults reproduce the July 2026 behavior) ---
-# ZAP=false            : finished agents stay in the world as "ghosts"
-#                        (pre-July behavior); they keep acting and blocking.
-# STUCK_PATIENCE=N     : declare a run stuck after N identical consecutive
-#                        states (default 3 = historical). NOTE: period-2
-#                        oscillation is invisible to this detector at any N.
+# Post-deposit behavior is shared by every real and modeled actor. Parking
+# keeps deposited actors in the world and sends them to assigned targets.
+# Explicit ZAP retains the old remove/wander modes when FINISH_BEHAVIOR is
+# omitted, for reproduction of historical runs.
+const FINISH_BEHAVIOR = let
+    raw = lowercase(strip(get(ENV, "FINISH_BEHAVIOR", "")))
+    if isempty(raw)
+        haskey(ENV, "ZAP") ? (env_bool("ZAP", true) ? "zap" : "ghost") : "park"
+    else
+        raw in ("park", "ghost", "zap") || error("FINISH_BEHAVIOR must be park|ghost|zap")
+        if haskey(ENV, "ZAP") && env_bool("ZAP", raw == "zap") != (raw == "zap")
+            error("ZAP contradicts FINISH_BEHAVIOR=$raw")
+        end
+        raw
+    end
+end
+const ZAP = FINISH_BEHAVIOR == "zap"
+
+# --- Diagnostic / legacy-reproduction knobs ---
+# STUCK_PATIENCE=0     : disabled (default); unchanged states are not proof
+#                        that a stochastic policy cannot later progress.
+# STUCK_PATIENCE>=2    : explicit historical inactivity stop, not deadlock.
 # FALLBACK_PENALTY=X   : in depth>=2 evaluation, score unreachable rollout
 #                        states as -X (finite) instead of -Inf. Removes the
 #                        evaluation "cliff": momentarily-blocked candidates
 #                        stay comparable instead of being annihilated.
 #                        Default "inf" = historical -Inf behavior.
-const ZAP            = env_bool("ZAP", true)
-const STUCK_PATIENCE = env_int("STUCK_PATIENCE", 3)
+const STUCK_PATIENCE = validate_stuck_patience(parse(Int, strip(get(ENV, "STUCK_PATIENCE", "0"))))
 const FALLBACK_PENALTY = let
     raw = lowercase(strip(get(ENV, "FALLBACK_PENALTY", "inf")))
     raw in ("inf", "infinite", "") ? Inf : parse(Float64, raw)
@@ -112,15 +140,25 @@ const PENALIZED_ROLLOUTS = Threads.Atomic{Int}(0)
 #   so "fill in 1 step" beats "fill in 2 steps". The historical evaluation
 #   (false) returns flat 0.0 for any within-horizon fill, making `wait` tie
 #   with progress next to the goal — the Zeno procrastination bug
-#   (finding #16). Default false = reproduce historical behavior.
+#   (finding #16). Default true; explicit false reproduces historical scoring.
 # TIEBREAK=first|random : how depth>=2 argmax resolves exact value ties.
 #   Historical "first" keeps the first candidate in PDDL.available()'s
 #   arbitrary order (deterministic, order-dependent). "random" samples
 #   uniformly among the tied best (uses the run RNG; reproducible by seed).
-const EVAL_STEPCOST = env_bool("EVAL_STEPCOST", false)
+const EVAL_STEPCOST = env_bool("EVAL_STEPCOST", true)
 const TIEBREAK = let
     raw = lowercase(strip(get(ENV, "TIEBREAK", "first")))
     raw in ("first", "random") || error("TIEBREAK must be first|random")
+    raw
+end
+# Final action selection is separate from rollout evaluation. Match shallow's
+# Boltzmann rule by default; use legacy_argmax to reproduce earlier rollout runs.
+# TIEBREAK applies only to legacy_argmax. The matched rule uses policies[k]'s
+# own temperature and RNG, including the library's T=0 first-maximum behavior.
+const ROLLOUT_CHOICE = let
+    raw = lowercase(strip(get(ENV, "ROLLOUT_CHOICE", "boltzmann")))
+    raw in ("boltzmann", "legacy_argmax") ||
+        error("ROLLOUT_CHOICE must be boltzmann|legacy_argmax")
     raw
 end
 # USE_TIMESTAMP=false gives a stable, reproducible output path — required
@@ -362,7 +400,12 @@ function predict_step(round_start::State, agent_idx::Int,
                        policies::AbstractVector{<:BoltzmannPolicy},
                        order::Vector{Int}, idx_in_order::Int,
                        level::Int;
-                       execution_state::State=round_start)
+                       execution_state::State=round_start,
+                       parking::Union{ParkingContext,Nothing}=nothing)
+    if FINISH_BEHAVIOR == "park" && round_start[HAS_FILLED[agent_idx]]
+        act = parking_action(round_start, agent_idx, domain, parking)
+        return safe_transition(domain, execution_state, act)
+    end
     if level == 0
         l0_view = project_others_to_walls(round_start, agent_idx, domain)
         act = SymbolicPlanners.get_action(policies[agent_idx], l0_view)
@@ -370,11 +413,12 @@ function predict_step(round_start::State, agent_idx::Int,
     end
 
     predicted_state = round_start
-    for j_idx in 1:(idx_in_order - 1)
+    for j_idx in prediction_predecessors(round_start, agent_idx, order, idx_in_order)
         j = order[j_idx]
         predicted_state = predict_step(round_start, j, domain, policies,
                                         order, j_idx, level - 1;
-                                        execution_state=predicted_state)
+                                        execution_state=predicted_state,
+                                        parking=parking)
     end
 
     planning_view = project_others_to_walls(predicted_state, agent_idx, domain)
@@ -390,21 +434,24 @@ end
     build_planning_state_d1(initial_state, k, domain, policies, order,
                              idx_in_order, level)
 
-Predict one step (at LEVEL) for each ACTIVE agent before k in the play
-order, then project everyone else to walls. All intentions use the same
+Predict one step (at LEVEL) for budget-selected ACTIVE agents before k
+in the play order, then project everyone else to walls at their resulting
+or unselected round-start positions. All intentions use the same
 round-start snapshot; their execution still follows the priority order.
 """
 function build_planning_state_d1(initial_state::State, k::Int,
                                   domain::Domain,
                                   policies::AbstractVector{<:BoltzmannPolicy},
                                   order::Vector{Int}, idx_in_order::Int,
-                                  level::Int)
+                                  level::Int;
+                                  parking::Union{ParkingContext,Nothing}=nothing)
     predicted_state = initial_state
-    for j_idx in 1:(idx_in_order - 1)
+    for j_idx in prediction_predecessors(initial_state, k, order, idx_in_order)
         j = order[j_idx]
         predicted_state = predict_step(initial_state, j, domain, policies,
                                         order, j_idx, level;
-                                        execution_state=predicted_state)
+                                        execution_state=predicted_state,
+                                        parking=parking)
     end
     return project_others_to_walls(predicted_state, k, domain)
 end
@@ -422,12 +469,13 @@ actions resolve in priority order in the execution state.
 """
 function simulate_round(state::State, domain::Domain,
                          policies::AbstractVector{<:BoltzmannPolicy},
-                         order::Vector{Int}, level::Int)
+                         order::Vector{Int}, level::Int;
+                         parking::Union{ParkingContext,Nothing}=nothing)
     round_start = state
     for idx in eachindex(order)
         n = order[idx]
         state = predict_step(round_start, n, domain, policies, order, idx, level;
-                             execution_state=state)
+                             execution_state=state, parking=parking)
     end
     return state
 end
@@ -446,7 +494,11 @@ function evaluate_action(initial_state::State, k::Int,
                           order::Vector{Int}, idx_in_order::Int,
                           lookahead_rounds::Int,
                           level::Int,
-                          steps_to_go)
+                          steps_to_go;
+                          parking::Union{ParkingContext,Nothing}=nothing)
+    # The scored goal is already achieved; parking travel is not extra cost
+    # and evaluating it must not sample opponents unnecessarily.
+    FINISH_BEHAVIOR == "park" && initial_state[HAS_FILLED[k]] && return 0.0
     sim_state = initial_state
 
     # All round-1 intentions use initial_state, including those after k.
@@ -456,7 +508,7 @@ function evaluate_action(initial_state::State, k::Int,
         j = order[j_idx]
         sim_state = predict_step(initial_state, j, domain, policies,
                                   order, j_idx, level;
-                                  execution_state=sim_state)
+                                  execution_state=sim_state, parking=parking)
     end
 
     # Apply k's candidate first action
@@ -473,12 +525,13 @@ function evaluate_action(initial_state::State, k::Int,
         j = order[j_idx]
         sim_state = predict_step(initial_state, j, domain, policies,
                                   order, j_idx, level;
-                                  execution_state=sim_state)
+                                  execution_state=sim_state, parking=parking)
     end
 
     # Simulate additional full rounds
     for _round in 2:lookahead_rounds
-        sim_state = simulate_round(sim_state, domain, policies, order, level)
+        sim_state = simulate_round(sim_state, domain, policies, order, level;
+                                   parking=parking)
         k_steps += 1
         if sim_state[HAS_FILLED[k]]
             return EVAL_STEPCOST ? -Float64(k_steps) : 0.0
@@ -523,9 +576,15 @@ function choose_forward_action(initial_state::State, k::Int,
                                 depth::Int,
                                 level::Int;
                                 log_io::Union{IO,Nothing}=nothing,
-                                t::Int=0)
+                                t::Int=0,
+                                parking::Union{ParkingContext,Nothing}=nothing)
+    if FINISH_BEHAVIOR == "park" && initial_state[HAS_FILLED[k]]
+        chosen = parking_action(initial_state, k, domain, parking)
+        _log_decision(log_io, t, idx_in_order, k, initial_state, chosen, "PARK")
+        return chosen
+    end
     d1_view = build_planning_state_d1(initial_state, k, domain, policies,
-                                       order, idx_in_order, level)
+                                       order, idx_in_order, level; parking=parking)
 
     candidate_actions = collect(PDDL.available(domain, d1_view))
 
@@ -546,14 +605,19 @@ function choose_forward_action(initial_state::State, k::Int,
     best_value = -Inf
     second_best_value = -Inf
     tied_best = Any[]   # candidates within TIE_EPS of best (TIEBREAK=random)
+    candidate_values = Vector{Float64}(undef, length(candidate_actions))
 
     log_pairs = (DEBUG_EVAL || log_io !== nothing) ?
                 Vector{Tuple{Any,Float64}}() : nothing
 
-    for act in candidate_actions
+    for (candidate_idx, act) in enumerate(candidate_actions)
         value = evaluate_action(initial_state, k, act, domain, policies,
                                  order, idx_in_order, lookahead_rounds,
-                                 level, steps_to_go)
+                                 level, steps_to_go; parking=parking)
+        candidate_values[candidate_idx] = Float64(value)
+        if ROLLOUT_CHOICE == "boltzmann" && (isnan(value) || value == Inf)
+            throw(ArgumentError("rollout evaluations must be finite or -Inf"))
+        end
         log_pairs !== nothing && push!(log_pairs, (act, Float64(value)))
         if value > best_value + 1e-9
             second_best_value = best_value
@@ -568,30 +632,41 @@ function choose_forward_action(initial_state::State, k::Int,
         end
     end
 
-    if TIEBREAK == "random" && length(tied_best) > 1 && best_value > -Inf
+    if ROLLOUT_CHOICE == "legacy_argmax" && TIEBREAK == "random" &&
+       length(tied_best) > 1 && best_value > -Inf
         best_action = tied_best[rand(1:length(tied_best))]
     end
+
+    fallback = best_value == -Inf
+    chosen = if fallback
+        SymbolicPlanners.get_action(policies[k], d1_view)
+    elseif ROLLOUT_CHOICE == "boltzmann"
+        sample_rollout_action(candidate_actions, candidate_values, policies[k], d1_view)
+    else
+        best_action
+    end
+    chosen_idx = findfirst(==(chosen), candidate_actions)
+    chosen_value = chosen_idx === nothing ? NaN : candidate_values[chosen_idx]
 
     if DEBUG_EVAL
         kpos = (initial_state[XLOC[k]], initial_state[YLOC[k]])
         @printf("[DEBUG d>=2] k=%d (idx=%d in order) at %s — %d candidates, lookahead=%d\n",
                 k, idx_in_order, kpos, length(candidate_actions), lookahead_rounds)
         for (a, v) in log_pairs
-            marker = (a === best_action) ? "  *" : "   "
+            marker = (a == chosen) ? "  *" : "   "
             @printf("%s %-50s  value=%.4f\n", marker, string(a), v)
         end
-        @printf("        chosen: %s  (best_value=%.4f)\n",
-                best_action === nothing ? "FALLBACK" : string(best_action), best_value)
+        @printf("        chosen: %s  (chosen_value=%.4f best_value=%.4f choice=%s fallback=%s)\n",
+                string(chosen), chosen_value, best_value, ROLLOUT_CHOICE, string(fallback))
     end
-
-    fallback = best_value == -Inf
-    chosen = fallback ? SymbolicPlanners.get_action(policies[k], d1_view) : best_action
 
     if log_io !== nothing
         tag = fallback ? "FALLBACK" : "OK"
         _log_decision(log_io, t, idx_in_order, k, initial_state, chosen, tag;
-                      best_value=best_value, second_best=second_best_value)
-        _log_candidates(log_io, t, idx_in_order, k, log_pairs, best_action)
+                      best_value=best_value, second_best=second_best_value,
+                      chosen_value=chosen_value, choice_rule=ROLLOUT_CHOICE)
+        _log_candidates(log_io, t, idx_in_order, k, log_pairs, best_action;
+                        chosen_action=chosen, choice_rule=ROLLOUT_CHOICE)
     end
 
     Threads.atomic_add!(TOTAL_D2_DECISIONS, 1)
@@ -605,7 +680,8 @@ end
 
 function _log_decision(io::Union{IO,Nothing}, t::Int, idx::Int, k::Int,
                        state::State, action, tag::String;
-                       best_value=nothing, second_best=nothing)
+                       best_value=nothing, second_best=nothing,
+                       chosen_value=nothing, choice_rule=nothing)
     io === nothing && return
     pos = (state[XLOC[k]], state[YLOC[k]])
     if best_value === nothing
@@ -614,22 +690,28 @@ function _log_decision(io::Union{IO,Nothing}, t::Int, idx::Int, k::Int,
     else
         gap = (second_best === nothing || second_best == -Inf) ?
               NaN : (best_value - second_best)
-        @printf(io, "[decision] t=%d idx=%d k=%d pos=(%d,%d) chose=%s tag=%s best=%.4f gap=%.4f\n",
+        @printf(io, "[decision] t=%d idx=%d k=%d pos=(%d,%d) chose=%s tag=%s best=%.4f gap=%.4f",
                 t, idx, k, pos[1], pos[2], string(action), tag, best_value, gap)
+        chosen_value !== nothing && @printf(io, " chosen_value=%.4f", chosen_value)
+        choice_rule !== nothing && @printf(io, " choice=%s", choice_rule)
+        println(io)
     end
 end
 
 function _log_candidates(io::Union{IO,Nothing}, t::Int, idx::Int, k::Int,
-                         pairs, best_action)
+                         pairs, best_action; chosen_action=nothing, choice_rule=nothing)
     io === nothing && return
     pairs === nothing && return
     parts = String[]
     for (a, v) in pairs
         push!(parts, @sprintf("%s=%.4f", string(a), v))
     end
-    @printf(io, "[candidates] t=%d idx=%d k=%d %s best=%s\n",
+    @printf(io, "[candidates] t=%d idx=%d k=%d %s best=%s",
             t, idx, k, join(parts, " "),
             best_action === nothing ? "NONE" : string(best_action))
+    chosen_action !== nothing && @printf(io, " chosen=%s", string(chosen_action))
+    choice_rule !== nothing && @printf(io, " choice=%s", choice_rule)
+    println(io)
 end
 
 # --------------------------------------------------------------------
@@ -642,7 +724,7 @@ Run one simulation timestep over the ACTIVE agents in `order`.
 - Depth 0: others are walls at start-of-timestep positions.
 - Depth 1: predict agents before k at LEVEL, Boltzmann policy.
 - Depth >= 2: candidates from depth-1 view, evaluated by forward
-  simulation, pick the best.
+  simulation, use the configured final choice rule.
 """
 function simulation_step(state::State,
                          policies::AbstractVector{<:BoltzmannPolicy},
@@ -650,25 +732,30 @@ function simulation_step(state::State,
                          order::Vector{Int},
                          steps_to_go;
                          log_io::Union{IO,Nothing}=nothing,
-                         t::Int=0)
+                         t::Int=0,
+                         parking::Union{ParkingContext,Nothing}=nothing)
     initial_state = state
 
     for idx in eachindex(order)
         k = order[idx]
 
-        if DEPTH == 0
+        if FINISH_BEHAVIOR == "park" && initial_state[HAS_FILLED[k]]
+            act = parking_action(initial_state, k, domain, parking)
+            _log_decision(log_io, t, idx, k, initial_state, act, "PARK")
+        elseif DEPTH == 0
             planning_state = project_others_to_walls(initial_state, k, domain)
             act = SymbolicPlanners.get_action(policies[k], planning_state)
             _log_decision(log_io, t, idx, k, initial_state, act, "L0")
         elseif DEPTH == 1
             planning_state = build_planning_state_d1(initial_state, k, domain,
-                                                      policies, order, idx, LEVEL)
+                                                      policies, order, idx, LEVEL;
+                                                      parking=parking)
             act = SymbolicPlanners.get_action(policies[k], planning_state)
             _log_decision(log_io, t, idx, k, initial_state, act, "HEUR")
         else
             act = choose_forward_action(initial_state, k, domain, policies,
                                          steps_to_go, order, idx, DEPTH, LEVEL;
-                                         log_io=log_io, t=t)
+                                         log_io=log_io, t=t, parking=parking)
         end
 
         state = safe_transition(domain, state, act)
@@ -685,12 +772,13 @@ function run_simulations()
     mkpath(OUTPUT_DIR)
     SAVE_TRAJ && mkpath(TRAJECTORY_DIR)
 
-    println("Starting simulations (LEVEL×DEPTH, fixed order, zap-on-fill):")
+    println("Starting simulations (LEVEL×DEPTH, shared round-start observations):")
     println("  level = $(LEVEL)")
     println("  depth = $(DEPTH)")
+    println("  prediction budget = $(PREDICTION_BUDGET)   selection = $(PREDICTION_SELECTION)")
     println("  play order = $(PLAY_ORDER)")
-    println("  zap on fill = $(ZAP)   stuck patience = $(STUCK_PATIENCE)   fallback penalty = $(FALLBACK_PENALTY)")
-    println("  eval stepcost = $(EVAL_STEPCOST)   tiebreak = $(TIEBREAK)   temperature = $(TEMPERATURE)")
+    println("  finish behavior = $(FINISH_BEHAVIOR)   stuck patience = $(STUCK_PATIENCE)   fallback penalty = $(FALLBACK_PENALTY)")
+    println("  eval stepcost = $(EVAL_STEPCOST)   tiebreak = $(TIEBREAK)   temperature = $(TEMPERATURE)   rollout choice = $(ROLLOUT_CHOICE)")
     println("  maps = $(length(MAP_FILES))")
     println("  runs per map = $(RUNS) (offset $(RUN_OFFSET))")
     println("  threads = $(Threads.nthreads())")
@@ -712,6 +800,7 @@ function run_simulations()
 
         problem       = PlanningDomains.load_problem(joinpath(MAPS_DIR, map))
         initial_state = initstate(domain, problem)
+        parking = FINISH_BEHAVIOR == "park" ? ParkingContext(initial_state, problem) : nothing
 
         results = Vector{NamedTuple}(undef, RUNS)
 
@@ -728,6 +817,8 @@ function run_simulations()
             active          = trues(N_AGENTS)
             last_zap_t      = 0   # comparisons suspended on zap steps (object set changes)
             same_count      = 0   # consecutive identical states seen so far
+            stop_reason     = :horizon
+            rounds_executed = 0
 
             traj_path = joinpath(TRAJECTORY_DIR,
                                  "trajectory_$(map_name)_run$(run_global).log")
@@ -736,9 +827,9 @@ function run_simulations()
                 io_handle = SAVE_TRAJ ? open(traj_path, "w") : nothing
                 try
                     if io_handle !== nothing
-                        @printf(io_handle, "# map=%s run=%d seed=%d temp=%.6g level=%d depth=%d order=%s zap_on_fill=%s stuck_patience=%d fallback_penalty=%s trajectory_level=%s\n",
+                        @printf(io_handle, "# map=%s run=%d seed=%d temp=%.6g level=%d depth=%d order=%s zap_on_fill=%s stuck_patience=%d fallback_penalty=%s trajectory_level=%s finish_behavior=%s rollout_choice=%s prediction_budget=%d prediction_selection=%s\n",
                                 map, run_global, seed_this_run, TEMPERATURE, LEVEL, DEPTH,
-                                string(PLAY_ORDER), string(ZAP), STUCK_PATIENCE, string(FALLBACK_PENALTY), TRAJECTORY_LEVEL)
+                                string(PLAY_ORDER), string(ZAP), STUCK_PATIENCE, string(FALLBACK_PENALTY), TRAJECTORY_LEVEL, FINISH_BEHAVIOR, ROLLOUT_CHOICE, PREDICTION_BUDGET, PREDICTION_SELECTION)
                         println(io_handle, "# t=0")
                         show(io_handle, state); println(io_handle)
                     end
@@ -749,7 +840,8 @@ function run_simulations()
 
                         state = simulation_step(state, policies, domain,
                                                 round_order, steps_to_go;
-                                                log_io=io_handle, t=t)
+                                                log_io=io_handle, t=t, parking=parking)
+                        rounds_executed = t
 
                         if io_handle !== nothing && FULL_TRAJ
                             println(io_handle, "# t=$t")
@@ -776,49 +868,36 @@ function run_simulations()
                                             t, string(newly_filled))
                                 end
                             else
-                                # Ghost mode: finished agents remain in the
-                                # world (and in round_order), acting and
-                                # blocking, as in the pre-July code.
+                                # Deposited agents remain in round_order.
+                                # The selected controller starts next round;
+                                # deposit does not also grant a parking move.
                                 if io_handle !== nothing
-                                    @printf(io_handle, "[filled] t=%d agents=%s (ghosts remain)\n",
-                                            t, string(newly_filled))
+                                    @printf(io_handle, "[filled] t=%d agents=%s (finish_behavior=%s)\n",
+                                            t, string(newly_filled), FINISH_BEHAVIOR)
                                 end
                             end
                         end
 
-                        if all(>(0), agent_filled)
-                            if io_handle !== nothing && !FULL_TRAJ
-                                println(io_handle, "# t=$t (final)")
-                                show(io_handle, state); println(io_handle)
-                            end
-                            break
-                        end
-
-                        # Deadlock detection: STUCK_PATIENCE identical
-                        # consecutive states (default 3 = historical).
-                        # A zap changes the object set, so comparisons are
-                        # suspended until the step after; the counter resets.
-                        # KNOWN BLIND SPOT: period-2 oscillation never
-                        # produces equal consecutive states at any patience.
-                        if t == last_zap_t
-                            same_count = 0
-                        elseif state == state_t_minus_1
-                            same_count += 1
-                        else
-                            same_count = 0
-                        end
-                        if same_count >= STUCK_PATIENCE - 1
-                            for n in 1:N_AGENTS
-                                agent_filled[n] == 0 && (agent_filled[n] = -1)
-                            end
-                            if io_handle !== nothing && !FULL_TRAJ
-                                println(io_handle, "# t=$t (stuck)")
-                                show(io_handle, state); println(io_handle)
-                            end
+                        # Stagnation is diagnostic only by default. Repeated
+                        # snapshots do not prove permanent stochastic deadlock.
+                        same_count = inactivity_streak(same_count, state == state_t_minus_1;
+                                                       structural_change=t == last_zap_t)
+                        stop_reason = termination_reason(agent_filled, t, TIME_MAX;
+                                                         stuck_patience=STUCK_PATIENCE,
+                                                         unchanged_transitions=same_count)
+                        if stop_reason != :continue
                             break
                         end
 
                         state_t_minus_1 = state
+                    end
+                    if io_handle !== nothing
+                        # Also save horizon-censored terminal states. Deposit
+                        # times remain successful even if parking is blocked.
+                        println(io_handle, "# t=$rounds_executed (final)")
+                        show(io_handle, state); println(io_handle)
+                        @printf(io_handle, "[termination] t=%d reason=%s unchanged_transitions=%d\n",
+                                rounds_executed, string(stop_reason), same_count)
                     end
                 finally
                     io_handle !== nothing && close(io_handle)
@@ -849,10 +928,17 @@ function run_simulations()
                 depth               = DEPTH,
                 order               = string(PLAY_ORDER),
                 zap                 = ZAP,
+                finish_behavior     = FINISH_BEHAVIOR,
+                parking_rule        = FINISH_BEHAVIOR == "park" ? "shortest_round_start_v1" : "none",
                 stuck_patience      = STUCK_PATIENCE,
+                termination_reason  = string(stop_reason),
+                rounds_executed     = rounds_executed,
                 fallback_penalty    = string(FALLBACK_PENALTY),
                 eval_stepcost       = EVAL_STEPCOST,
                 tiebreak            = TIEBREAK,
+                rollout_choice      = ROLLOUT_CHOICE,
+                prediction_budget   = PREDICTION_BUDGET,
+                prediction_selection = PREDICTION_SELECTION,
             )
         end
 

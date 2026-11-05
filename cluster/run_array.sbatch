@@ -44,7 +44,7 @@ set -euo pipefail
 
 module load julia/1.10.4
 
-REPO=~/line-cutting-model
+REPO="${LINES_REPO:-$HOME/line-cutting-model}"
 cd "$REPO"
 
 # MUST mirror CANONICAL_MAP_FILES in src/main.jl, in the same order.
@@ -74,7 +74,7 @@ MAP_NAME="${MAPS_ARR[$MAP_IDX]}"
 
 LEVEL="${LEVEL:-0}"
 DEPTH="${DEPTH:-2}"
-TAG="${TAG:-run}"
+TAG="${TAG:-parking_validation}"
 
 # Stable, timestamp-free output dir so reruns are idempotent.
 # NOTE: requires USE_TIMESTAMP=false support in main.jl (RUN_ID = RUN_LABEL).
@@ -101,10 +101,14 @@ RUNS=1 \
 RUN_OFFSET="$RUN_IDX" \
 LEVEL="$LEVEL" \
 DEPTH="$DEPTH" \
-ZAP="${ZAP:-true}" \
+PREDICTION_BUDGET="${PREDICTION_BUDGET:-7}" \
+PREDICTION_SELECTION="${PREDICTION_SELECTION:-nearest}" \
+ROLLOUT_CHOICE="${ROLLOUT_CHOICE:-boltzmann}" \
+EVAL_STEPCOST="${EVAL_STEPCOST:-true}" \
+FINISH_BEHAVIOR="${FINISH_BEHAVIOR:-}" \
 TEMPERATURE="${TEMPERATURE:-0.0001}" \
 FALLBACK_PENALTY="${FALLBACK_PENALTY:-inf}" \
-STUCK_PATIENCE="${STUCK_PATIENCE:-3}" \
+STUCK_PATIENCE="${STUCK_PATIENCE:-0}" \
 RUN_LABEL="$RUN_LABEL" \
 USE_TIMESTAMP=false \
 TRAJECTORY_LEVEL="${TRAJECTORY_LEVEL:-none}" \
